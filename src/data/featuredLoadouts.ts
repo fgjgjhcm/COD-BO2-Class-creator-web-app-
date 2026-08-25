@@ -141,12 +141,12 @@ export const FEATURED_LOADOUTS: FeaturedLoadoutDef[] = [
     name: "Rotator Rights",
     tagline: "Sprint the rotate. Stun the stack. Leave.",
     description:
-      "Best Hardpoint / Headquarters style class for Black Ops 2: mobility to rotate, Tactical Mask for the stun party, and an MP7 that cleans hills up close.",
+      "Best Headquarters class for Black Ops 2 (the hill / HQ mode players often search as Hardpoint): mobility to rotate, Tactical Mask for the stun party, and an MP7 that cleans the hill up close.",
     group: "mode",
-    goals: ["hardpoint", "headquarters", "hq", "hill"],
-    seoTitle: "Best Hardpoint Class — BO2 HQ / Hill Loadout",
+    goals: ["headquarters", "hq", "hardpoint", "hill"],
+    seoTitle: "Best Headquarters Class — BO2 HQ Loadout",
     seoDescription:
-      "BO2 Hardpoint class with MP7, Lightweight, Extreme Conditioning, and Tactical Mask. Open in the Pick 10 builder.",
+      "BO2 Headquarters (HQ) class with MP7, Lightweight, Extreme Conditioning, and Tactical Mask. Open in the Pick 10 builder.",
     build: defineBuild({
       name: "Rotator Rights",
       primaryWeaponId: "mp7",
@@ -203,6 +203,30 @@ export const FEATURED_LOADOUTS: FeaturedLoadoutDef[] = [
       lethalIds: ["semtex"],
       tacticalIds: ["flashbang"],
       wildcardIds: ["primary_gunfighter"],
+    }),
+  },
+  {
+    slug: "team-deathmatch",
+    name: "Lobby Lease",
+    tagline: "Gunfights first. Objectives later. Maybe.",
+    description:
+      "Best Team Deathmatch class for Black Ops 2: a flexible Type 25 setup with Toughness and Scavenger so you can chain mid-map fights without babysitting a flag.",
+    group: "mode",
+    goals: ["team deathmatch", "tdm", "deathmatch"],
+    seoTitle: "Best Team Deathmatch Class — BO2 TDM Loadout",
+    seoDescription:
+      "BO2 Team Deathmatch class with Type 25, Toughness, Scavenger, and Fast Mag. Open in the Pick 10 builder.",
+    build: defineBuild({
+      name: "Lobby Lease",
+      primaryWeaponId: "type_25",
+      primaryAttachmentIds: ["grip", "fast_mag"],
+      secondaryWeaponId: "five_seven",
+      perk1Ids: ["lightweight"],
+      perk2Ids: ["toughness", "scavenger"],
+      perk3Ids: ["dexterity"],
+      lethalIds: ["semtex"],
+      tacticalIds: ["concussion"],
+      wildcardIds: ["perk2_greed"],
     }),
   },
   {

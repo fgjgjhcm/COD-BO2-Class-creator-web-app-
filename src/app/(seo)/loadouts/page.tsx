@@ -12,9 +12,11 @@ import { getItemImageSrc } from "@/lib/icons";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "BO2 Loadouts by Mode & Playstyle",
+  title: {
+    absolute: "Best BO2 Classes by Mode – Search & Destroy, Dom, TDM & More",
+  },
   description:
-    "Proven Black Ops II Pick 10 loadouts for Search and Destroy, nuclears, Domination, MSMC rush, Assault Shield rage bait, and more. Open any class in the builder.",
+    "Black Ops 2 class setups for Search & Destroy, Domination, Headquarters, Free-for-All, Team Deathmatch, nuclears, and playstyles. Open any loadout in the Pick 10 builder.",
   alternates: { canonical: "/loadouts" },
 };
 
@@ -26,10 +28,9 @@ export default function LoadoutsIndexPage() {
       <p className="seo-eyebrow">Create-a-Class</p>
       <h1 className="seo-title">BO2 Loadouts</h1>
       <p className="seo-lead">
-        Goal-specific and playstyle classes for Black Ops 2 — Search and
-        Destroy, 30-kill nuclears, Domination, rush SMGs, and the Assault
-        Shield crimes you pretend not to run. Open any loadout in the Pick 10
-        builder.
+        Goal-specific Black Ops 2 classes — Search &amp; Destroy, Domination,
+        Headquarters, Free-for-All, Team Deathmatch, nuclears, rush SMGs, and
+        Assault Shield chaos. Open any loadout in the Pick 10 builder.
       </p>
 
       {GROUP_ORDER.map((group) => {

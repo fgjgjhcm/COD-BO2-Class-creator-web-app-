@@ -1356,7 +1356,16 @@ body::before {
   .seo-header-hub {
     order: 3;
     flex: 1 1 100%;
-    gap: 0.75rem;
+    gap: 0.45rem;
+  }
+
+  .seo-header-hub-btn {
+    min-width: 0;
+    flex: 1 1 0;
+    justify-content: center;
+    padding: 0.3rem 0.45rem 0.3rem 0.35rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
   }
 
   .seo-header-actions {
@@ -1542,6 +1551,46 @@ body::before {
 
 .seo-prose li {
   margin-bottom: 0.4rem;
+}
+
+.seo-inline-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+}
+
+.seo-inline-list a,
+.seo-related-list a,
+.home-browse-modes a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.seo-inline-list a:hover,
+.seo-related-list a:hover,
+.home-browse-modes a:hover {
+  text-decoration: underline;
+}
+
+.seo-related-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: #bbb;
+  line-height: 1.55;
+}
+
+.seo-related-list li {
+  margin: 0.4rem 0;
+}
+
+.home-browse-modes {
+  margin: 1.25rem 0 0;
+  color: #888;
+  font-size: 0.9rem;
+  line-height: 1.55;
 }
 
 .seo-footer {

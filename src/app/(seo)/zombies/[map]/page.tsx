@@ -24,8 +24,10 @@ export async function generateMetadata({
   const map = getZwrMap(mapId);
   if (!map) return { title: "Zombies Map" };
   return {
-    title: `${map.name} High Rounds`,
-    description: `Black Ops II ${map.name} Zombies high-round leaderboard — Solo through 4-player records from Zombies World Records.`,
+    title: {
+      absolute: `${map.name} High Round Records – BO2 Zombies`,
+    },
+    description: `${map.name} Black Ops 2 Zombies high-round leaderboard (Solo–4 player) mirrored from Zombies World Records. Record scores, not loadouts.`,
     alternates: { canonical: `/zombies/${map.id}` },
   };
 }
@@ -56,10 +58,11 @@ export default async function ZombiesMapPage({
         </span>
       </nav>
 
-      <p className="seo-eyebrow">High Rounds</p>
-      <h1 className="seo-title">{map.name}</h1>
+      <p className="seo-eyebrow">BO2 Zombies · High Rounds</p>
+      <h1 className="seo-title">{map.name} High Round Records</h1>
       <p className="seo-lead">
-        Official high-round standings for {map.name}. Source:{" "}
+        High-round standings for {map.name} (not a loadout or Easter egg guide).
+        Source:{" "}
         <a href={sourceUrl} target="_blank" rel="noopener noreferrer">
           Zombies World Records
         </a>

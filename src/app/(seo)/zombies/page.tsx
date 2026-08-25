@@ -7,10 +7,18 @@ import {
 } from "@/lib/zwr";
 
 export const metadata: Metadata = {
-  title: "BO2 Zombies High Rounds",
+  title: {
+    absolute: "BO2 Zombies High Round Records by Map",
+  },
   description:
-    "Black Ops II Zombies high-round leaderboards by map — Solo through 4-player, sourced from Zombies World Records.",
+    "Black Ops 2 Zombies high-round leaderboards for Tranzit, Origins, Mob of the Dead, and more — Solo through 4-player records mirrored from Zombies World Records.",
   alternates: { canonical: "/zombies" },
+  openGraph: {
+    title: "BO2 Zombies High Round Records by Map",
+    description:
+      "Browse BO2 Zombies high-round records by map. Not a loadout guide — world-record style leaderboards.",
+    url: "https://www.bo2loadouts.com/zombies",
+  },
 };
 
 export const revalidate = 3600;
@@ -22,10 +30,12 @@ export default async function ZombiesIndexPage() {
 
   return (
     <>
-      <p className="seo-eyebrow">Zombies</p>
-      <h1 className="seo-title">BO2 High Rounds</h1>
+      <p className="seo-eyebrow">Zombies · High Rounds</p>
+      <h1 className="seo-title">BO2 Zombies High Round Records</h1>
       <p className="seo-lead">
-        High-round records for every Black Ops II Zombies map. Source:{" "}
+        Map-by-map high-round leaderboards for Black Ops II Zombies (Solo–4
+        player). This page is for world-record style scores — not Zombies
+        loadouts or Easter egg walkthroughs. Source:{" "}
         <a href={zwrHubUrl()} target="_blank" rel="noopener noreferrer">
           Zombies World Records
         </a>

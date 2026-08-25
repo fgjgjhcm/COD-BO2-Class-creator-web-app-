@@ -4,6 +4,7 @@ import { LoadingProvider } from "@/components/LoadingScreen";
 import { UiSoundProvider } from "@/components/UiSoundProvider";
 import { AfterlifeProvider } from "@/components/easter-eggs/AfterlifeProvider";
 import { TeddyBearLink } from "@/components/easter-eggs/TeddyBearLink";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Agency FB Bold is what BO2 uses, but it's commercial/licensed.
@@ -28,27 +29,31 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
+const defaultTitle = "BO2 Class Builder – Black Ops 2 Pick 10 Loadout Creator";
+const defaultDescription =
+  "Free Black Ops 2 class builder and Pick 10 loadout creator. Build BO2 classes, browse weapons and perks, and open featured Search & Destroy, Domination, and more.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.bo2loadouts.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "BO2 Loadouts | Black Ops II Create-a-Class",
+    default: defaultTitle,
     template: "%s | BO2 Loadouts",
   },
-  description:
-    "Fan-made Black Ops II Create-a-Class and Pick 10 loadout builder. Browse weapons, attachments, perks, equipment, and wildcards.",
+  description: defaultDescription,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     siteName: "BO2 Loadouts",
-    title: "BO2 Loadouts | Black Ops II Create-a-Class",
-    description:
-      "Fan-made Black Ops II Create-a-Class and Pick 10 loadout builder. Browse weapons, attachments, perks, equipment, and wildcards.",
-    url: "https://www.bo2loadouts.com",
+    title: defaultTitle,
+    description: defaultDescription,
+    url: SITE_URL,
   },
   twitter: {
     card: "summary_large_image",
-    title: "BO2 Loadouts | Black Ops II Create-a-Class",
-    description:
-      "Fan-made Black Ops II Create-a-Class and Pick 10 loadout builder. Browse weapons, attachments, perks, equipment, and wildcards.",
+    title: defaultTitle,
+    description: defaultDescription,
   },
 };
 

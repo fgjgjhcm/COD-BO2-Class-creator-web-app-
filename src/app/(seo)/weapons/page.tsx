@@ -4,9 +4,9 @@ import { weapons } from "@/data/weapons";
 import { groupWeaponsByCategory } from "@/lib/items";
 
 export const metadata: Metadata = {
-  title: "BO2 Weapons",
+  title: "BO2 Weapons – Assault Rifles, SMGs, Snipers & More",
   description:
-    "Full Black Ops II weapon list for the Pick 10 Create-a-Class builder — assault rifles, SMGs, LMGs, snipers, shotguns, pistols, and more.",
+    "Full Black Ops 2 weapon list for the Pick 10 class builder. Open any gun for attachments, perk ideas, featured classes, and a preloaded Create-a-Class link.",
   alternates: { canonical: "/weapons" },
 };
 

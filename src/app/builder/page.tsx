@@ -3,12 +3,18 @@ import { ClassBuilder } from "@/components/ClassBuilder";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "BO2 Create-a-Class | Pick 10 Builder",
+    absolute: "BO2 Class Builder – Black Ops 2 Pick 10 Loadout Creator",
   },
   description:
-    "Fan-made Black Ops II Create-a-Class builder with live Pick 10 allocation, wildcards, and shareable loadouts.",
+    "Interactive Black Ops 2 Create-a-Class builder with live Pick 10 points, wildcards, local saves, and shareable BO2 loadout links.",
   alternates: {
     canonical: "/builder",
+  },
+  openGraph: {
+    title: "BO2 Class Builder – Black Ops 2 Pick 10 Loadout Creator",
+    description:
+      "Build a Black Ops II Pick 10 class in the free Create-a-Class tool.",
+    url: "https://www.bo2loadouts.com/builder",
   },
 };
 

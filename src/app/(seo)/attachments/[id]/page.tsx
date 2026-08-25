@@ -23,9 +23,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const attachment = attachmentsById[id];
   if (!attachment) return { title: "Attachment" };
   return {
-    title: `${attachment.name} — BO2 Attachment`,
-    description: `${attachment.name} Black Ops II attachment: compatibility and weapons that can equip it in the Pick 10 builder.`,
+    title: `${attachment.name} BO2 – Compatible Weapons & Class Builder`,
+    description: `${attachment.name} Black Ops 2 ${formatCategoryLabel(attachment.category).toLowerCase()} attachment: see which BO2 weapons can equip it and open the Pick 10 class builder.`,
     alternates: { canonical: `/attachments/${attachment.id}` },
+    openGraph: {
+      title: `${attachment.name} BO2 Attachment`,
+      description: `${attachment.name} compatibility for Black Ops II Create-a-Class.`,
+      url: `https://www.bo2loadouts.com/attachments/${attachment.id}`,
+    },
   };
 }
 

@@ -8,12 +8,16 @@ export function ItemHero({
   eyebrow,
   title,
   description,
+  ctaHref = "/builder",
+  ctaLabel = "Open Class Builder",
 }: {
   item: GameItem;
   folder: ItemImageFolder;
   eyebrow: string;
   title: string;
   description?: string;
+  ctaHref?: string;
+  ctaLabel?: string;
 }) {
   return (
     <div className="seo-hero">
@@ -27,8 +31,8 @@ export function ItemHero({
         <p className="seo-eyebrow">{eyebrow}</p>
         <h1 className="seo-title">{title}</h1>
         {description ? <p className="seo-lead">{description}</p> : null}
-        <Link href="/builder" className="seo-cta seo-cta-inline">
-          Open Class Builder
+        <Link href={ctaHref} className="seo-cta seo-cta-inline">
+          {ctaLabel}
         </Link>
       </div>
     </div>
