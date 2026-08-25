@@ -744,8 +744,8 @@ body::before {
   align-items: center;
   gap: 0.55rem;
   min-height: 2.75rem;
-  min-width: 10rem;
-  padding: 0.3rem 0.95rem 0.3rem 0.45rem;
+  min-width: 8.5rem;
+  padding: 0.3rem 0.85rem 0.3rem 0.45rem;
   border: 1px solid rgba(255, 122, 0, 0.45);
   background:
     linear-gradient(180deg, rgba(255, 122, 0, 0.18), rgba(255, 122, 0, 0.05));
@@ -808,6 +808,28 @@ body::before {
     0 0 0 1px rgba(220, 140, 255, 0.35),
     0 0 22px rgba(196, 92, 255, 0.55),
     0 0 40px rgba(255, 80, 210, 0.28);
+}
+
+.seo-header-hub-btn--emblem {
+  border-color: rgba(70, 200, 140, 0.55);
+  background:
+    linear-gradient(180deg, rgba(40, 180, 110, 0.22), rgba(8, 40, 28, 0.35));
+  box-shadow:
+    0 0 0 1px rgba(70, 200, 140, 0.2),
+    0 0 16px rgba(40, 180, 110, 0.32),
+    0 0 28px rgba(255, 170, 40, 0.12);
+}
+
+.seo-header-hub-btn--emblem:hover {
+  border-color: rgba(120, 240, 180, 0.85);
+  box-shadow:
+    0 0 0 1px rgba(120, 240, 180, 0.32),
+    0 0 22px rgba(50, 200, 120, 0.5),
+    0 0 36px rgba(255, 170, 40, 0.2);
+}
+
+.seo-header-hub-btn--emblem .seo-header-hub-icon {
+  transform: scale(0.92);
 }
 
 .seo-header-hub-icon-wrap {
@@ -2783,6 +2805,13 @@ html.afterlife-active .teddy-float {
   justify-content: space-between;
   gap: 1rem 1.5rem;
   margin-bottom: 1.5rem;
+}
+
+.community-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
 }
 
 .community-filters {

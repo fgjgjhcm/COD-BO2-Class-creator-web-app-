@@ -13,6 +13,12 @@ export const SEO_HUB_NAV = [
     glow: "prestige" as const,
   },
   {
+    href: "/emblem-editor",
+    label: "Emblems",
+    icon: "/images/hub/emblem-editor.png",
+    glow: "emblem" as const,
+  },
+  {
     href: "/zombies",
     label: "Zombies",
     icon: "/images/hub/zombies-pack-a-punch.png",

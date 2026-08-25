@@ -33,21 +33,18 @@ export default async function CommunityEmblemsPage() {
           <p className="seo-eyebrow">Create-an-Emblem</p>
           <h1 className="seo-title">Emblems</h1>
           <p className="seo-lead">
-            Build in the{" "}
-            <a
-              href={EXTERNAL_EMBLEM_EDITOR_URL}
-              target="_blank"
-              rel="noreferrer"
-              style={{ color: "var(--accent)" }}
-            >
-              Emblem Editor
-            </a>
-            , SAVE your code, then publish it here for the community.
+            Build in the Emblem Editor, SAVE your code, then publish it here for
+            the community.
           </p>
         </div>
-        <Suspense fallback={<span className="seo-cta seo-cta-lg">Post Emblem</span>}>
-          <EmblemsPublishButton />
-        </Suspense>
+        <div className="community-hero-actions">
+          <Link href={EXTERNAL_EMBLEM_EDITOR_URL} className="seo-cta seo-cta-lg">
+            Open Emblem Editor
+          </Link>
+          <Suspense fallback={<span className="seo-cta seo-cta-lg">Post Emblem</span>}>
+            <EmblemsPublishButton />
+          </Suspense>
+        </div>
       </div>
 
       <p className="seo-lead">

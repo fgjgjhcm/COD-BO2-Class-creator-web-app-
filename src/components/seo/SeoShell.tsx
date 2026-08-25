@@ -94,6 +94,8 @@ export function SeoShell({
           {" · "}
           <Link href="/community">Community</Link>
           {" · "}
+          <Link href="/emblem-editor">Emblem editor</Link>
+          {" · "}
           <Link href="/zombies">Zombies</Link>
         </p>
       </footer>

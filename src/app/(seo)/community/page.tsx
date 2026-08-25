@@ -46,11 +46,18 @@ export default async function CommunityPage({
         <div>
           <p className="seo-eyebrow">Multiplayer Menu</p>
           <h1 className="seo-title">Community</h1>
-          <p className="seo-lead">Loadouts from the BO2 community.</p>
+          <p className="seo-lead">
+            Loadouts and emblems from the BO2 community.
+          </p>
         </div>
-        <Link href="/builder?publish=1" className="seo-cta seo-cta-lg">
-          Post Loadout
-        </Link>
+        <div className="community-hero-actions">
+          <Link href="/emblem-editor" className="seo-cta seo-cta-lg">
+            Emblem Editor
+          </Link>
+          <Link href="/builder?publish=1" className="seo-cta seo-cta-lg">
+            Post Loadout
+          </Link>
+        </div>
       </div>
 
       {!configured ? (
