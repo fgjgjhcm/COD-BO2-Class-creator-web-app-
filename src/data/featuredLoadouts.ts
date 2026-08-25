@@ -225,7 +225,6 @@ export const FEATURED_LOADOUTS: FeaturedLoadoutDef[] = [
       perk2Ids: ["toughness", "scavenger"],
       perk3Ids: ["dexterity"],
       lethalIds: ["semtex"],
-      tacticalIds: ["concussion"],
       wildcardIds: ["perk2_greed"],
     }),
   },
