@@ -18,13 +18,10 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       // Emblem editor lives under public/emblem-editor (static).
+      // Do NOT redirect /emblem-editor ↔ /emblem-editor/ — Vercel/Next
+      // trailing-slash normalization will loop (ERR_TOO_MANY_REDIRECTS).
       {
         source: "/editor",
-        destination: "/emblem-editor/",
-        permanent: false,
-      },
-      {
-        source: "/emblem-editor",
         destination: "/emblem-editor/",
         permanent: false,
       },
