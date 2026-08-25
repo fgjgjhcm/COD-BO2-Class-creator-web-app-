@@ -17,6 +17,17 @@ const nextConfig: NextConfig = {
         destination: "/builder",
         permanent: false,
       },
+      // Emblem editor lives under public/emblem-editor (static).
+      {
+        source: "/editor",
+        destination: "/emblem-editor/",
+        permanent: false,
+      },
+      {
+        source: "/emblem-editor",
+        destination: "/emblem-editor/",
+        permanent: false,
+      },
     ];
   },
 };

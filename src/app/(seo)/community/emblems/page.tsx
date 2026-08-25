@@ -40,7 +40,7 @@ export default async function CommunityEmblemsPage() {
               rel="noreferrer"
               style={{ color: "var(--accent)" }}
             >
-              BO2 Emblem Editor
+              Emblem Editor
             </a>
             , SAVE your code, then publish it here for the community.
           </p>

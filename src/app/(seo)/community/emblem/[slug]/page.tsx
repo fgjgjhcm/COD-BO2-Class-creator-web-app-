@@ -84,7 +84,7 @@ export default async function CommunityEmblemPage({ params }: Props) {
 
       <div className="community-detail-actions">
         <a href={openHref} target="_blank" rel="noreferrer" className="seo-cta seo-cta-lg">
-          Open in Emblem Editor
+          Open in Editor
         </a>
         {isOwner ? (
           <>

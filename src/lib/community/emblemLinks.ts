@@ -1,6 +1,12 @@
-export const EXTERNAL_EMBLEM_EDITOR_URL =
-  "https://505e06b2.github.io/Black-Ops-2-Emblem-Editor";
+/**
+ * Self-hosted BO2 emblem editor (vendored from
+ * https://github.com/505e06b2/Black-Ops-2-Emblem-Editor under MIT-0).
+ */
+export const EMBLEM_EDITOR_PATH = "/emblem-editor";
+
+/** @deprecated Prefer EMBLEM_EDITOR_PATH — kept as alias for call sites. */
+export const EXTERNAL_EMBLEM_EDITOR_URL = EMBLEM_EDITOR_PATH;
 
 export function emblemEditorLoadUrl(code: string): string {
-  return `${EXTERNAL_EMBLEM_EDITOR_URL}/?load=${encodeURIComponent(code.trim())}`;
+  return `${EMBLEM_EDITOR_PATH}/?load=${encodeURIComponent(code.trim())}`;
 }

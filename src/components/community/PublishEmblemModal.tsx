@@ -139,7 +139,7 @@ export function PublishEmblemModal({
                 rel="noreferrer"
                 style={{ color: "var(--accent)" }}
               >
-                BO2 Emblem Editor
+                Emblem Editor
               </a>
               , hit SAVE, then paste the code here.
             </p>
