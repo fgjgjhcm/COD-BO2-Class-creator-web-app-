@@ -2,75 +2,155 @@ import type { Weapon, WeaponCategory } from "@/types/class";
 import { getWeaponCategoryLabel } from "@/lib/items";
 import { createEmptyBuild, sanitizeBuild } from "@/lib/pick10";
 import { encodeBuild } from "@/lib/share";
+import { weaponSupportsAttachments } from "@/data/weapons";
 
-const CATEGORY_ROLE: Record<WeaponCategory, string> = {
+/**
+ * Unique short intros. Conservative — no invented TTK/damage numbers.
+ * Prefer playstyle / role language grounded in category + community use.
+ */
+const WEAPON_BLURBS: Record<string, string> = {
+  mtar: "The MTAR is a well-rounded BO2 assault rifle for everyday mid-range gunfights when you want a flexible primary without committing to a niche.",
+  type_25:
+    "The Type 25 is a high fire-rate Black Ops 2 AR that rewards close-to-mid trades if you can keep the recoil under control.",
+  swat_556:
+    "The SWAT-556 is a burst assault rifle with a precise multiplayer feel — strong when you want deliberate shots instead of full-auto spray.",
+  fal_osw:
+    "The FAL OSW is a high-damage BO2 AR that favors paced triggers and mid-range lanes over spray-and-pray.",
+  m27: "The M27 is a stable Black Ops 2 assault rifle for players who want controllable mid-range spray and a straightforward Create-a-Class primary.",
+  scar_h:
+    "The SCAR-H hits hard in BO2 mid-range fights and shows up often in objective classes where you need a gun that wins trades on the point.",
+  smr: "The SMR is a precise Black Ops 2 AR for deliberate mid-to-long engagements when you can stay composed.",
+  an_94:
+    "The AN-94 is a top BO2 assault rifle with a unique first-shot burst cadence — a staple in tryhard and nuclear-chasing setups.",
+  mp7: "The MP7 is a controllable BO2 SMG with clean handling for rotates, Headquarters hills, and aggressive objective play.",
+  pdw_57:
+    "The PDW-57 stretches SMG range with a large magazine, making it a strong pick when you still want close-range speed at slightly longer fights.",
+  vector_k10:
+    "The Vector K10 is a high fire-rate Black Ops 2 SMG that rewards close-range tracking and constant movement.",
+  msmc: "The MSMC is the classic BO2 close-range SMG — a Search & Destroy and rush staple when you need to own the first trade.",
+  chicom_cqb:
+    "The Chicom CQB is a burst SMG with a distinct cadence — a close-range option when you want burst control instead of full auto.",
+  skorpion_evo:
+    "The Skorpion EVO is a blistering close-range BO2 SMG that shines in tight map geometry and aggressive slides.",
+  peacekeeper:
+    "The Peacekeeper is a DLC SMG with AR-like reach for its class — a hybrid feel for players who want SMG mobility with longer engagements.",
+  dsr_50:
+    "The DSR 50 is the iconic BO2 sniper for long-lane holds and one-shot body potential when you win the angle.",
+  ballista:
+    "The Ballista is a bolt-action BO2 sniper favored for quickscoping and aggressive sniper movement classes.",
+  xpr_50:
+    "The XPR-50 is a semi-auto sniper for players who want follow-up shots without committing to a bolt-action reset.",
+  svu_as:
+    "The SVU-AS is a semi-auto BO2 sniper with a distinct handling profile for mid-to-long lane control.",
+  qbb_lsw:
+    "The QBB LSW is a BO2 LMG built for sustained fire and locking down longer sightlines.",
+  lsat: "The LSAT is a Black Ops 2 LMG with a large ammo pool for suppression and mid-map control.",
+  hamr: "The HAMR is an LMG that can lean into a more rifle-like cadence for players who want belt-fed pressure without pure spray.",
+  mk48: "The Mk 48 is a hard-hitting BO2 LMG for holding lanes and winning longer gunfights with ammo to spare.",
+  remington_870_mcs:
+    "The Remington 870 MCS is a hard-hitting BO2 shotgun for tight interiors, corners, and chaotic close-range setups.",
+  s12: "The S12 is a semi-auto shotgun that keeps pressure on in close quarters when you need follow-up pellets fast.",
+  ksg: "The KSG is a precise BO2 shotgun that rewards centered pellets and disciplined close-range peeks.",
+  m1216:
+    "The M1216 is a burst-fed shotgun with a unique reload cadence for aggressive interior clears.",
+  assault_shield:
+    "The Assault Shield is a BO2 special primary for blocking lanes, bait setups, and chaotic objective plays.",
+  five_seven:
+    "The Five-seven is a reliable BO2 secondary pistol with a large magazine for finishing fights when your primary runs dry.",
+  tac_45:
+    "The TAC-45 is a hard-hitting pistol secondary for quick finishes in Black Ops 2 multiplayer.",
+  b23r: "The B23R is a burst pistol that punches above its weight as a BO2 secondary in close-to-mid finishes.",
+  executioner:
+    "The Executioner is a shotgun-style pistol for extremely close secondary finishes and meme energy.",
+  kap_40:
+    "The KAP-40 is a full-auto pistol secondary for spraying out finishes at knife-fight range.",
+  smaw: "The SMAW is a free-fire launcher secondary for scorestreaks, equipment, and denial angles.",
+  fhj_18_aa:
+    "The FHJ-18 AA is a lock-on launcher built to delete air scorestreaks before they farm your lobby.",
+  rpg: "The RPG is a classic free-fire rocket for vehicles, streaks, and explosive map control.",
+  crossbow:
+    "The Crossbow is a specialist secondary for precise explosive bolts and off-meta multiplayer lines.",
+  ballistic_knife:
+    "The Ballistic Knife is a melee specialty secondary for stealth finishes and chaotic knife-round energy.",
+};
+
+const CATEGORY_FALLBACK: Record<WeaponCategory, string> = {
   assault_rifle:
     "a flexible mid-range assault rifle for general multiplayer gunfights",
-  smg: "a close-range SMG built for aggressive slides, SMGs, and objective pushes",
-  lmg: "a high-ammo LMG for lane control, suppression, and longer gunfights",
-  sniper: "a long-range sniper rifle for holding lanes and one-shot picks",
-  shotgun: "a shotgun for tight interiors, map corners, and surprise trades",
-  pistol: "a secondary pistol for finishes when your primary is empty",
-  launcher: "a launcher for scorestreaks, equipment, and area denial",
+  smg: "a close-range SMG for aggressive movement and objective pushes",
+  lmg: "a high-ammo LMG for lane control and longer gunfights",
+  sniper: "a long-range sniper for holding lanes and picking angles",
+  shotgun: "a shotgun for tight interiors and surprise close-range trades",
+  pistol: "a secondary pistol for finishing fights",
+  launcher: "a launcher for scorestreaks and area denial",
   special: "a specialist option for unique Black Ops II playstyles",
 };
 
-/** Short unique blurbs for high-intent weapons; others fall back to category role. */
-const WEAPON_BLURBS: Partial<Record<string, string>> = {
-  msmc: "The MSMC is the classic BO2 close-range SMG — high damage up close and a staple in Search & Destroy and rush classes.",
-  mp7: "The MP7 is a controllable BO2 SMG with strong handling for rotates, hills, and objective modes.",
-  pdw_57: "The PDW-57 stretches SMG range with a large magazine, good for aggressive mid-range multiplayer.",
-  vector_k10: "The Vector K10 is a high fire-rate BO2 SMG that rewards close-range tracking and movement.",
-  an_94: "The AN-94 is a top BO2 assault rifle with a unique first-shot burst feel — common in nuke and tryhard setups.",
-  mtar: "The MTAR is a well-rounded BO2 assault rifle for mid-range gunfights and general Create-a-Class builds.",
-  type_25: "The Type 25 is a high fire-rate BO2 AR that shines in close-to-mid trades when you can control the recoil.",
-  swat_556: "The SWAT-556 is a burst AR with strong multiplayer accuracy — popular in Free-for-All and suppressed builds.",
-  scar_h: "The SCAR-H hits hard in BO2 mid-range fights and pairs well with objective classes like Domination.",
-  fal_osw: "The FAL OSW is a high-damage BO2 AR that rewards paced shots in multiplayer.",
-  m27: "The M27 is a stable BO2 assault rifle for players who want controllable mid-range spray.",
-  smr: "The SMR is a precise BO2 AR for deliberate mid-to-long range engagements.",
-  dsr_50: "The DSR 50 is the iconic BO2 sniper for one-shot body potential and long-lane holds.",
-  ballista: "The Ballista is a bolt-action BO2 sniper favored for quickscoping and aggressive sniper classes.",
-  remington_870_mcs:
-    "The Remington 870 MCS is a hard-hitting BO2 shotgun for tight map geometry and ragebait setups.",
-  five_seven: "The Five-seven is a reliable BO2 secondary pistol with a large magazine for finishing fights.",
-  b23r: "The B23R is a burst pistol secondary that punches above its weight in BO2 multiplayer.",
-  assault_shield:
-    "The Assault Shield is a BO2 special primary for blocking lanes, bait setups, and chaotic objective plays.",
+/** Preferred attachment ids in priority order (filtered by compatibility later). */
+const CATEGORY_ATTACHMENT_PREFS: Record<WeaponCategory, string[]> = {
+  assault_rifle: ["grip", "stock", "fast_mag", "suppressor", "quickdraw", "target_finder"],
+  smg: ["long_barrel", "fast_mag", "quickdraw", "suppressor", "extended_mag", "stock"],
+  lmg: ["grip", "fast_mag", "stock", "quickdraw"],
+  sniper: ["ballistics_cpu", "variable_zoom", "suppressor", "fast_mag", "stock"],
+  shotgun: ["long_barrel", "fast_mag", "quickdraw", "suppressor"],
+  pistol: ["fast_mag", "suppressor", "extended_mag", "laser"],
+  launcher: [],
+  special: ["fast_mag", "stock"],
 };
 
-const CATEGORY_PERK_TIPS: Record<WeaponCategory, string[]> = {
-  assault_rifle: ["Toughness", "Fast Hands", "Dexterity"],
-  smg: ["Lightweight", "Toughness", "Dead Silence"],
-  lmg: ["Toughness", "Scavenger", "Dexterity"],
-  sniper: ["Ghost", "Fast Hands", "Dead Silence"],
-  shotgun: ["Lightweight", "Toughness", "Dexterity"],
-  pistol: ["Fast Hands", "Toughness"],
-  launcher: ["Scavenger", "Engineer"],
-  special: ["Flak Jacket", "Toughness", "Engineer"],
+/** Perk ids that usually pair with each category. */
+const CATEGORY_PERK_IDS: Record<WeaponCategory, string[]> = {
+  assault_rifle: ["toughness", "fast_hands", "dexterity"],
+  smg: ["lightweight", "toughness", "dead_silence"],
+  lmg: ["toughness", "scavenger", "dexterity"],
+  sniper: ["ghost", "fast_hands", "dead_silence"],
+  shotgun: ["lightweight", "toughness", "dexterity"],
+  pistol: ["fast_hands", "toughness"],
+  launcher: ["scavenger", "engineer"],
+  special: ["flak_jacket", "toughness", "engineer"],
 };
 
 export function getWeaponLead(weapon: Weapon): string {
   return (
     WEAPON_BLURBS[weapon.id] ??
-    `The ${weapon.name} is ${CATEGORY_ROLE[weapon.category]} in Black Ops II Create-a-Class.`
+    `The ${weapon.name} is ${CATEGORY_FALLBACK[weapon.category]} in Black Ops II Create-a-Class.`
   );
 }
 
 export function getWeaponSeoTitle(weapon: Weapon): string {
-  return `${weapon.name} BO2 – Stats, Attachments & Best Class Setups`;
+  return `${weapon.name} – Black Ops 2 Attachments & Classes`;
 }
 
 export function getWeaponSeoDescription(weapon: Weapon): string {
   const category = getWeaponCategoryLabel(weapon.category);
-  return `${weapon.name} Black Ops 2 ${category.toLowerCase()}: compatible attachments, class tips, and a Pick 10 builder link with ${weapon.name} preselected.`;
+  return `${weapon.name} BO2 ${category.toLowerCase()}: best attachments, recommended Pick 10 classes, perk ideas, and a class builder link with ${weapon.name} ready to equip.`;
 }
 
-export function getWeaponPerkTips(weapon: Weapon): string[] {
-  return CATEGORY_PERK_TIPS[weapon.category] ?? ["Toughness"];
+export function getWeaponH1(weapon: Weapon): string {
+  return `${weapon.name} – Black Ops 2`;
 }
 
-/** Deep-link into the builder with this weapon already equipped as primary/secondary. */
+export function getWeaponPerkIds(weapon: Weapon): string[] {
+  return CATEGORY_PERK_IDS[weapon.category] ?? ["toughness"];
+}
+
+export function getPreferredAttachmentIds(weapon: Weapon): string[] {
+  return CATEGORY_ATTACHMENT_PREFS[weapon.category] ?? [];
+}
+
+export function getWeaponQuickFacts(weapon: Weapon): { label: string; value: string }[] {
+  const facts = [
+    { label: "Category", value: getWeaponCategoryLabel(weapon.category) },
+    { label: "Slot", value: weapon.slot === "primary" ? "Primary" : "Secondary" },
+    {
+      label: "Attachments",
+      value: weaponSupportsAttachments(weapon) ? "Supported" : "None",
+    },
+  ];
+  return facts;
+}
+
+/** Deep-link into the builder with this weapon already equipped. */
 export function getWeaponBuilderHref(weapon: Weapon): string {
   const empty = createEmptyBuild(`${weapon.name} Class`);
   const build = sanitizeBuild({
@@ -80,4 +160,9 @@ export function getWeaponBuilderHref(weapon: Weapon): string {
     secondaryWeaponId: weapon.slot === "secondary" ? weapon.id : null,
   });
   return `/builder?c=${encodeBuild(build)}`;
+}
+
+/** @deprecated use getWeaponPerkIds */
+export function getWeaponPerkTips(weapon: Weapon): string[] {
+  return getWeaponPerkIds(weapon);
 }

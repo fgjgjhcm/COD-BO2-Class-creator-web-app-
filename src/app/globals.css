@@ -1518,6 +1518,191 @@ body::before {
   text-align: center;
 }
 
+.weapon-seo-hero .seo-cta {
+  margin-top: 0.85rem;
+}
+
+.weapon-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.55rem;
+  margin: 0 0 0.75rem;
+}
+
+.weapon-fact {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.55rem 0.7rem;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.weapon-fact dt {
+  margin: 0;
+  color: #888;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.weapon-fact dd {
+  margin: 0.2rem 0 0;
+  color: #ddd;
+  font-size: 0.95rem;
+}
+
+.weapon-facts-note {
+  font-size: 0.82rem;
+  color: #777;
+}
+
+.weapon-perk-links {
+  list-style: none;
+  margin: 0 0 0.85rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.weapon-perk-links a {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: #ccc;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  min-height: 2.75rem;
+}
+
+.weapon-perk-links a:hover {
+  border-color: rgba(255, 122, 0, 0.45);
+  color: #fff;
+}
+
+.weapon-perk-links img {
+  width: 1.75rem;
+  height: 1.75rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.weapon-perk-links strong {
+  color: var(--accent);
+}
+
+.weapon-class-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.weapon-class-card {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.85rem 0.95rem;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.weapon-class-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+}
+
+.weapon-class-card-title {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #eee;
+}
+
+.weapon-class-card-tag {
+  color: #999;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+a.weapon-class-card-tag:hover {
+  color: var(--accent);
+}
+
+.weapon-class-card-blurb {
+  margin: 0.35rem 0 0.65rem;
+  color: #999;
+  font-size: 0.88rem;
+}
+
+.weapon-class-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.weapon-class-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.72rem;
+  min-height: 2rem;
+}
+
+.weapon-class-chip:hover {
+  border-color: rgba(255, 122, 0, 0.5);
+  color: #fff;
+}
+
+.weapon-class-chip--static {
+  color: #aaa;
+}
+
+.weapon-class-chip-icon {
+  width: 1.35rem;
+  height: 0.85rem;
+  object-fit: contain;
+}
+
+.weapon-class-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.85rem;
+  align-items: center;
+}
+
+.weapon-class-card-more {
+  color: var(--accent);
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+
+.weapon-class-card-more:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .weapon-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .seo-item-grid {
+    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+    gap: 0.45rem;
+  }
+
+  .weapon-class-card {
+    padding: 0.75rem;
+  }
+}
+
 .seo-hero {
   display: flex;
   flex-wrap: wrap;
