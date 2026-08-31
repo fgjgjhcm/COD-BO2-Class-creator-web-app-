@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { attachments } from "@/data/attachments";
 import { equipment } from "@/data/equipment";
 import { FEATURED_LOADOUTS } from "@/data/featuredLoadouts";
+import { LOADOUT_HUBS } from "@/data/loadoutHubs";
 import { perks } from "@/data/perks";
 import { weapons } from "@/data/weapons";
 import { wildcards } from "@/data/wildcards";
@@ -100,6 +101,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  const loadoutHubRoutes = LOADOUT_HUBS.map((hub) => ({
+    url: `${SITE_URL}/loadouts/${hub.slug}`,
+    lastModified: now,
+    changeFrequency: "weekly" as const,
+    priority: 0.88,
+  }));
+
   const weaponRoutes = weapons.map((weapon) => ({
     url: `${SITE_URL}/weapons/${weapon.id}`,
     lastModified: now,
@@ -145,6 +153,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes,
     ...loadoutRoutes,
+    ...loadoutHubRoutes,
     ...weaponRoutes,
     ...attachmentRoutes,
     ...perkRoutes,

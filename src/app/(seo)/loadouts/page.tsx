@@ -22,6 +22,14 @@ export const metadata: Metadata = {
 
 const GROUP_ORDER: FeaturedLoadoutGroup[] = ["mode", "playstyle", "ragebait"];
 
+const HUB_LINKS = [
+  { href: "/loadouts/best-classes", label: "Best classes" },
+  { href: "/loadouts/nuketown", label: "Nuketown" },
+  { href: "/loadouts/sniper", label: "Sniper" },
+  { href: "/loadouts/rushing", label: "Rushing" },
+  { href: "/loadouts/stealth", label: "Stealth" },
+] as const;
+
 export default function LoadoutsIndexPage() {
   return (
     <>
@@ -32,6 +40,14 @@ export default function LoadoutsIndexPage() {
         Headquarters, Free-for-All, Team Deathmatch, nuclears, rush SMGs, and
         Assault Shield chaos. Open any loadout in the Pick 10 builder.
       </p>
+
+      <nav className="loadout-hub-nav" aria-label="Loadout hubs">
+        {HUB_LINKS.map((link) => (
+          <Link key={link.href} href={link.href} className="loadout-hub-nav-link">
+            {link.label}
+          </Link>
+        ))}
+      </nav>
 
       {GROUP_ORDER.map((group) => {
         const loadouts = getFeaturedLoadoutsByGroup(group);

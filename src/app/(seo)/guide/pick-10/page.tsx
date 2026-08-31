@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SeoBreadcrumbs } from "@/components/seo/SeoBreadcrumbs";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: "BO2 Pick 10 System Explained + Interactive Class Builder" },
@@ -10,13 +12,14 @@ export const metadata: Metadata = {
     title: "BO2 Pick 10 System Explained + Interactive Class Builder",
     description:
       "Learn Black Ops II Pick 10 Create-a-Class, then build and share a loadout in the free class builder.",
-    url: "https://www.bo2loadouts.com/guide/pick-10",
+    url: `${SITE_URL}/guide/pick-10`,
   },
 };
 
 export default function Pick10GuidePage() {
   return (
     <article className="seo-prose">
+      <SeoBreadcrumbs crumbs={[{ label: "Guide", href: "/guide/pick-10" }, { label: "Pick 10" }]} />
       <p className="seo-eyebrow">Guide</p>
       <h1 className="seo-title">BO2 Pick 10 Explained</h1>
       <p className="seo-lead">

@@ -5,13 +5,14 @@ import { SEO_NAV, SITE_DOMAIN, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "BO2 Class Builder – Black Ops 2 Pick 10 Loadout Creator",
+    absolute:
+      "Black Ops 2 Class Builder – BO2 Pick 10 Loadout Creator | bo2loadouts.com",
   },
   description:
-    "Free BO2 class builder for Black Ops 2. Spend Pick 10 points, browse weapons and perks, and open Search & Destroy, Domination, TDM, and more featured loadouts.",
+    "Free Black Ops 2 class builder and Create-a-Class simulator. Build Pick 10 loadouts, then open Search & Destroy, TDM, Headquarters, and more BO2 classes.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "BO2 Class Builder – Black Ops 2 Pick 10 Loadout Creator",
+    title: "Black Ops 2 Class Builder – BO2 Pick 10 Loadout Creator",
     description:
       "Build and share Black Ops II Create-a-Class loadouts with a live Pick 10 allocator.",
     url: SITE_URL,
@@ -41,8 +42,9 @@ export default function HomeMarketingPage() {
             <p className="home-kicker">Black Ops II · Pick 10</p>
             <h1 className="home-brand">{SITE_DOMAIN}</h1>
             <p className="home-tag">
-              BO2 class builder for Pick 10 loadouts — build the class, spend the
-              ten, share the setup.
+              Black Ops 2 class builder for Pick 10 Create-a-Class — weapons,
+              perks, attachments, equipment, and wildcards with a live ten-point
+              budget.
             </p>
             <div className="home-actions">
               <Link href="/builder" className="seo-cta seo-cta-lg home-cta-primary">
@@ -76,13 +78,15 @@ export default function HomeMarketingPage() {
               Featured mode classes:{" "}
               <Link href="/loadouts/search-and-destroy">Search &amp; Destroy</Link>
               {" · "}
-              <Link href="/loadouts/domination">Domination</Link>
+              <Link href="/loadouts/team-deathmatch">Team Deathmatch</Link>
               {" · "}
               <Link href="/loadouts/hardpoint">Headquarters</Link>
               {" · "}
               <Link href="/loadouts/free-for-all">Free-for-All</Link>
               {" · "}
-              <Link href="/loadouts/team-deathmatch">Team Deathmatch</Link>
+              <Link href="/loadouts/capture-the-flag">Capture the Flag</Link>
+              {" · "}
+              <Link href="/loadouts/best-classes">Best classes</Link>
             </p>
           </div>
         </section>

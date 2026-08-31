@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "bo2loadouts.com" }],
+      "destination": "https://www.bo2loadouts.com/:path*",
+      "permanent": true
+    }
+  ]
+}

@@ -15,11 +15,13 @@ import {
   getWeaponLead,
   getWeaponPerkIds,
   getWeaponQuickFacts,
+  getWeaponRelatedLoadoutLinks,
   getWeaponSeoDescription,
   getWeaponSeoTitle,
 } from "@/lib/seo/weaponCopy";
 import { getItemImageSrc } from "@/lib/icons";
 import { SITE_URL } from "@/lib/site";
+import { SeoBreadcrumbs } from "@/components/seo/SeoBreadcrumbs";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -68,6 +70,7 @@ export default async function WeaponDetailPage({ params }: Props) {
     .filter((entry) => entry.category === weapon.category && entry.id !== weapon.id)
     .slice(0, 6);
   const facts = getWeaponQuickFacts(weapon);
+  const modeLinks = getWeaponRelatedLoadoutLinks(weapon);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -92,6 +95,13 @@ export default async function WeaponDetailPage({ params }: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      <SeoBreadcrumbs
+        crumbs={[
+          { label: "Weapons", href: "/weapons" },
+          { label: weapon.name },
+        ]}
       />
 
       <div className="seo-hero weapon-seo-hero">
@@ -163,12 +173,33 @@ export default async function WeaponDetailPage({ params }: Props) {
       )}
 
       {recommended.length > 0 ? (
-        <SeoSection title={`Recommended ${weapon.name} classes`}>
+        <SeoSection title={`Best ${weapon.name} class setups`}>
           <p className="seo-lead">
-            Pick 10 starting points for the {weapon.name}. Each card opens in the
-            class builder with the loadout preloaded.
+            Pick 10 starting points for the {weapon.name} in Black Ops 2. Each
+            card opens in the class builder with the loadout preloaded via{" "}
+            <code>?c=</code>.
           </p>
           <WeaponRecommendedClasses classes={recommended} />
+        </SeoSection>
+      ) : null}
+
+      {modeLinks.length > 0 ? (
+        <SeoSection title={`Where the ${weapon.name} fits`}>
+          <p className="seo-lead">
+            Game modes and playstyles that suit this {categoryLabel.toLowerCase()}{" "}
+            — jump to ready-made BO2 classes, then remix them around the{" "}
+            {weapon.name}.
+          </p>
+          <ul className="loadout-related">
+            {modeLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href}>{link.label}</Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/builder">Open the class builder</Link>
+            </li>
+          </ul>
         </SeoSection>
       ) : null}
 

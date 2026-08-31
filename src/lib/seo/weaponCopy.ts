@@ -118,16 +118,16 @@ export function getWeaponLead(weapon: Weapon): string {
 }
 
 export function getWeaponSeoTitle(weapon: Weapon): string {
-  return `${weapon.name} – Black Ops 2 Attachments & Classes`;
+  return `Best ${weapon.name} Class BO2 – Attachments & Loadouts`;
 }
 
 export function getWeaponSeoDescription(weapon: Weapon): string {
   const category = getWeaponCategoryLabel(weapon.category);
-  return `${weapon.name} BO2 ${category.toLowerCase()}: best attachments, recommended Pick 10 classes, perk ideas, and a class builder link with ${weapon.name} ready to equip.`;
+  return `Best ${weapon.name} class for Black Ops 2: ${category.toLowerCase()} attachments, Pick 10 loadout ideas, perk pairings, and a class builder link with ${weapon.name} ready to equip.`;
 }
 
 export function getWeaponH1(weapon: Weapon): string {
-  return `${weapon.name} – Black Ops 2`;
+  return `${weapon.name} BO2 – Best Class & Attachments`;
 }
 
 export function getWeaponPerkIds(weapon: Weapon): string[] {
@@ -165,4 +165,65 @@ export function getWeaponBuilderHref(weapon: Weapon): string {
 /** @deprecated use getWeaponPerkIds */
 export function getWeaponPerkTips(weapon: Weapon): string[] {
   return getWeaponPerkIds(weapon);
+}
+
+/** Mode / playstyle hubs that pair naturally with this weapon category. */
+export function getWeaponRelatedLoadoutLinks(
+  weapon: Weapon,
+): { href: string; label: string }[] {
+  const byCategory: Record<WeaponCategory, { href: string; label: string }[]> = {
+    assault_rifle: [
+      { href: "/loadouts/team-deathmatch", label: "Team Deathmatch classes" },
+      { href: "/loadouts/domination", label: "Domination classes" },
+      { href: "/loadouts/best-classes", label: "Best BO2 classes" },
+    ],
+    smg: [
+      { href: "/loadouts/search-and-destroy", label: "Search & Destroy classes" },
+      { href: "/loadouts/rushing", label: "Rushing classes" },
+      { href: "/loadouts/hardpoint", label: "Headquarters classes" },
+      { href: "/loadouts/nuketown", label: "Nuketown classes" },
+    ],
+    sniper: [
+      { href: "/loadouts/sniper", label: "Sniper classes" },
+      { href: "/loadouts/search-and-destroy", label: "Search & Destroy classes" },
+      { href: "/loadouts/free-for-all", label: "Free-for-All classes" },
+    ],
+    shotgun: [
+      { href: "/loadouts/nuketown", label: "Nuketown classes" },
+      { href: "/loadouts/rushing", label: "Rushing classes" },
+      { href: "/loadouts/hardpoint", label: "Headquarters classes" },
+    ],
+    lmg: [
+      { href: "/loadouts/domination", label: "Domination classes" },
+      { href: "/loadouts/team-deathmatch", label: "Team Deathmatch classes" },
+      { href: "/loadouts/hardpoint", label: "Headquarters classes" },
+    ],
+    pistol: [
+      { href: "/loadouts/best-classes", label: "Best BO2 classes" },
+      { href: "/loadouts/stealth", label: "Stealth classes" },
+    ],
+    launcher: [
+      { href: "/loadouts/domination", label: "Domination classes" },
+      { href: "/loadouts/team-deathmatch", label: "Team Deathmatch classes" },
+    ],
+    special: [
+      { href: "/loadouts/site-closed-hoa", label: "Shield camp class" },
+      { href: "/loadouts/search-and-destroy", label: "Search & Destroy classes" },
+    ],
+  };
+
+  const links = [...(byCategory[weapon.category] ?? [])];
+  if (weapon.id === "msmc" || weapon.id === "mp7") {
+    links.unshift({
+      href: "/loadouts/search-and-destroy",
+      label: "Search & Destroy MSMC / SMG classes",
+    });
+  }
+  // Dedupe by href
+  const seen = new Set<string>();
+  return links.filter((link) => {
+    if (seen.has(link.href)) return false;
+    seen.add(link.href);
+    return true;
+  });
 }

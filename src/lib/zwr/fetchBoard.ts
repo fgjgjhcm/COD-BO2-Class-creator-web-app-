@@ -9,7 +9,7 @@ const FALLBACK = fallbackJson as ZwrFallbackFile;
 
 const FETCH_HEADERS: HeadersInit = {
   "User-Agent":
-    "Mozilla/5.0 (compatible; bo2loadouts/1.0; +https://bo2loadouts.com)",
+    "Mozilla/5.0 (compatible; bo2loadouts/1.0; +https://www.bo2loadouts.com)",
   Accept: "text/html,application/xhtml+xml",
   "Accept-Language": "en-US,en;q=0.9",
 };

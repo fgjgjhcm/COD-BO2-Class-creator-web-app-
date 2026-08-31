@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "eslint",
     "generate:icons": "node scripts/generate-icons.mjs",
-    "seo:audit-weapons": "npx --yes tsx --tsconfig tsconfig.json scripts/seo-audit-weapons.ts"
+    "seo:audit": "npx --yes tsx --tsconfig tsconfig.json scripts/seo-audit.ts",
+    "seo:audit-urls": "npx --yes tsx --tsconfig tsconfig.json scripts/seo-audit-urls.ts",
+    "seo:audit-weapons": "npx --yes tsx --tsconfig tsconfig.json scripts/seo-audit-weapons.ts",
+    "seo:validate-builds": "npx --yes tsx --tsconfig tsconfig.json scripts/validate-seo-builds.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.4",

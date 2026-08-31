@@ -3842,6 +3842,199 @@ html.afterlife-active .teddy-float {
   color: var(--accent);
 }
 
+/* —— SEO phase: mode/hub cards, builder intro, FAQ —— */
+.builder-page {
+  width: 100%;
+}
+
+.builder-seo-intro {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1rem 0.75rem 0.25rem;
+}
+
+.builder-seo-eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(212, 175, 55, 0.85);
+}
+
+.builder-seo-h1 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(1.35rem, 4vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #f2f2f2;
+  line-height: 1.2;
+}
+
+.builder-seo-lead {
+  margin: 0;
+  max-width: 42rem;
+  color: rgba(220, 220, 220, 0.82);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.builder-seo-code {
+  font-size: 0.85em;
+  color: var(--accent);
+}
+
+.builder-seo-below {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.5rem 0.75rem 2.5rem;
+}
+
+.builder-seo-h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1.15rem;
+  color: #eee;
+}
+
+.builder-seo-copy {
+  margin: 0 0 0.85rem;
+  color: rgba(210, 210, 210, 0.88);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  max-width: 42rem;
+}
+
+.builder-seo-copy a {
+  color: var(--accent);
+}
+
+.builder-seo-copy--muted {
+  color: rgba(180, 180, 180, 0.75);
+  font-size: 0.85rem;
+}
+
+.class-build-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.class-build-card {
+  padding: 1rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.class-build-card:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.class-build-card-head {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+.class-build-card-gun {
+  width: 5.5rem;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+  opacity: 0.95;
+}
+
+.class-build-card-role {
+  margin: 0 0 0.2rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(212, 175, 55, 0.9);
+}
+
+.class-build-card-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+  color: #f0f0f0;
+}
+
+.class-build-card-why {
+  margin: 0 0 0.65rem;
+  color: rgba(200, 200, 200, 0.88);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.class-build-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.class-build-card-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.seo-tip-list {
+  margin: 0.75rem 0 1.25rem;
+  padding-left: 1.15rem;
+  color: rgba(205, 205, 205, 0.9);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.seo-tip-list li + li {
+  margin-top: 0.35rem;
+}
+
+.seo-faq {
+  margin: 0;
+}
+
+.seo-faq-item {
+  margin-bottom: 1rem;
+}
+
+.seo-faq-item dt {
+  font-weight: 600;
+  color: #eee;
+  margin-bottom: 0.3rem;
+}
+
+.seo-faq-item dd {
+  margin: 0;
+  color: rgba(200, 200, 200, 0.88);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.loadout-hub-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+}
+
+.loadout-hub-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: #e8e0c0;
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+.loadout-hub-nav-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 @media (max-width: 720px) {
   .community-card-actions {
     gap: 0.35rem;
@@ -3865,5 +4058,32 @@ html.afterlife-active .teddy-float {
   .community-profile-current-emblem img {
     width: 4.5rem;
     height: 4.5rem;
+  }
+
+  .builder-seo-intro {
+    padding: 0.75rem 0.75rem 0.15rem;
+  }
+
+  .class-build-card-head {
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .class-build-card-gun {
+    width: 4.25rem;
+  }
+
+  .class-build-card-actions .seo-cta,
+  .loadout-detail-actions .seo-cta {
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+  }
+
+  .cac-slot {
+    min-height: 2.75rem;
+  }
+
+  .loadout-chip {
+    min-height: 2.25rem;
   }
 }
