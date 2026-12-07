@@ -88,26 +88,28 @@ Redirects (`next.config.ts`): `/home` → `/`; `/?c=` → `/builder`; `/editor` 
 - Homepage (do not retarget): `src/app/page.tsx`, root `src/app/layout.tsx`
 - Canonical/sitemap: `src/lib/site.ts`, `src/app/sitemap.ts`, `src/app/robots.ts`, `scripts/seo-audit.ts`
 
-**Builder import (milestone C — already present on most recommended classes):**
+**Builder import (this checkout — perk featured + weapon wildcard costs):**
 
-- Encode helper: `src/lib/seo/builderHref.ts` (`getBuilderHrefForBuild`)
+- Encode helper: `src/lib/seo/builderHref.ts` (`getBuilderHrefForBuild`, `getPerkBuilderHref`, `getPerkSeedBuild`)
 - Featured helper: `src/data/featuredLoadouts.ts` (`getBuilderHref`, `getAbsoluteBuilderHref`)
-- Hub/mode cards: `src/components/seo/ClassBuildCard.tsx` (“Open in Class Builder”)
-- Weapon cards: `src/components/seo/WeaponRecommendedClasses.tsx` + `src/lib/seo/weaponBuilds.ts`
+- Hub/mode cards: `src/components/seo/ClassBuildCard.tsx` (“Open in Class Builder” + Pick 10 total)
+- Weapon cards: `src/components/seo/WeaponRecommendedClasses.tsx` + `src/lib/seo/weaponBuilds.ts` (wildcard chips, human variant labels, Pick 10 total including wildcard costs)
+- Perk detail: `src/app/(seo)/perks/[id]/page.tsx` — hero `?c=` seed + featured ClassBuildCards
 - Loadout index builder links: `src/app/(seo)/loadouts/page.tsx`
 - Featured non-hub hero: `src/app/(seo)/loadouts/[slug]/page.tsx`
-- Community: `src/app/(seo)/community/loadout/[slug]/page.tsx` (`/builder?community=`)
+- Community: `src/app/(seo)/community/loadout/[slug]/page.tsx` (`/builder?community=`) — **not edited this checkout**
 - Import consumer: `src/hooks/useClassBuild.ts` (`readBuildFromSearchParams`)
-- Gaps on main: perk featured lists link to loadout pages only (hero CTA is empty `/builder`); weapon cards omit wildcard chips and print raw variant enums (`long_range`)
+- Harness: `npm run seo:validate-builds` roundtrips displayed `countUsedPoints` vs `?c=` encode/decode for featured, hubs, modes, weapon cards, and perk featured/seed classes
 
 **Randomization (milestone B — this checkout):**
 
 - Library: `src/lib/randomClass.ts` (`generateRandomClass`) + `src/lib/classLegality.ts`
 - Landing: `src/app/(seo)/random-class-generator/page.tsx` + `src/components/seo/RandomClassGenerator.tsx`
 - Options: weapon category, secondary-only, exact 10/10
+- Generated wildcards must be **functionally utilized** (`collectUnutilizedWildcardIssues`). Exact 10/10 may add a utilized wildcard before leftover 1-point slots strand the remainder.
 - Share: existing `encodeBuild` / `/builder?c=`
 - Community: manual only (open builder, then Post to Community)
-- Harness: `npm run validate:random-class` (≥10k mixed samples)
+- Harness: `npm run validate:random-class` (≥10k mixed samples, unused-wildcard fixtures)
 - Builder chrome has a **link** to the generator, not a Random Class board button
 
 ## Visual identity
@@ -147,11 +149,14 @@ Queries with no dedicated landing: **random class generator bo2**, bo2 class gen
 
 ## Baseline checks (this checkout)
 
-- `npm run seo:validate-builds` — OK (hub + mode extra classes ≤ 10/10). Does **not** roundtrip `encodeBuild`, featured loadouts, or weapon templates.
-- `next build` — succeeds (158 app routes after Milestone B, including `/random-class-generator`).
-- `npm run lint` — fails on preexisting `public/emblem-editor/js/*` and several App Router hook/`<a>` rules; not a clean gate.
-- `npx tsc --noEmit` — needs `.next` types (`LayoutProps`); passes after `next build`.
-- No automated browser suite.
+- `npm run seo:validate-builds` — OK, 266 loadouts; displayed Pick 10 totals match `?c=` imports (featured, hubs, modes, weapon cards, perk featured + seeds).
+- `npm run validate:random-class` — OK, 10,010 samples (22×455); unused-wildcard fixtures + utilized positives.
+- `npx tsx --tsconfig tsconfig.json scripts/validate-christmas.ts` — OK (Dec 1–Jan 2 inclusive, annual, preference override).
+- `npm run seo:audit` — 0 errors, 0 warnings. Sitemap 150 www URLs. Canonical host `https://www.bo2loadouts.com`.
+- `next build` — succeeds (158 app routes, including `/random-class-generator`). Overlay is client-only; SSG HTML has no holiday DOM.
+- `npm run lint` — 251 problems (18 errors, 233 warnings); same baseline as Milestone A/B. Not a clean gate.
+- `npx tsc --noEmit` — needs `.next` types (`LayoutProps`); passes as part of `next build`.
+- Holiday overlay browser checks (local): toggle persist, brand click-through, no horizontal overflow, SSR has no overlay (no hydration mismatch).
 
 ## Milestone A (SEO, this checkout)
 
@@ -161,11 +166,21 @@ Unique titles/descriptions/H1/OG on `/loadouts/best-classes`, `/zombies`, `/guid
 
 Dedicated `/random-class-generator` with unique metadata, www canonical, sitemap entry, and crawlable explanations. Shared legal generator uses `src/data/*` + `src/lib/pick10.ts`. Homepage/builder targeting unchanged; links added. See `docs/MILESTONE_B_REPORT.md`.
 
+## Tasks 1–3 on this checkout (release candidate, not deployed)
+
+Local commits only (no push/merge/deploy). `stash@{0}` untouched. See `docs/RELEASE_CANDIDATE_REPORT.md`.
+
+1. **Utilized wildcards** — generated wildcards must fill the extra slot they unlock.
+2. **Perk Open in Class Builder + weapon wildcard costs** — perk featured/`?c=` seed; weapon cards show wildcard chips and Pick 10 totals that match imports.
+3. **Christmas overlay only** — CSS/SVG, pointer-inert, reduced-motion, Dec 1–Jan 2 local default, persisted toggle. No underlying layout/content/asset restyle.
+
+**Holiday overlay paths:** `src/lib/christmas.ts`, `src/components/ChristmasOverlay.tsx`, `src/app/christmas.css`, mounted from `src/app/layout.tsx`. Comparison stills: `/cursor/stores/bc-306abf6b-caae-4815-94e1-d8707fe1fbe7/media/christmas/`.
+
 ## Roadmap (audit only — do not implement from this list)
 
 - Re-check CTR after any title work on best-classes, zombies, pick-10, SCAR-H, AN-94, perks, builder, emblem editor.
 - Dedicated `/random-class-generator` shipped in this checkout; keep `/` and `/builder` targeting if the landing is iterated.
-- Close builder-import gaps (perk featured classes, weapon wildcard chips) without changing share encoding.
+- Builder-import gaps (perk featured classes, weapon wildcard chips) closed in this checkout.
 - `/zombies` intent mismatch vs “bo2 zombies” — a Zombies loadout/EE guide would be a **new** URL, not a retitle of the leaderboard.
 - Unique titles only for weapons with real GSC volume; no invented damage charts.
 - OG images; Core Web Vitals on mobile; emblem editor Next wrap only with a redirect plan.

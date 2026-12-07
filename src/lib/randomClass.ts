@@ -273,13 +273,14 @@ function applyUtilizedWildcard(
     }
   }
 
+  let filled: ClassBuild = next;
   for (let step = 0; step < 6; step++) {
-    if (collectUnutilizedWildcardIssues(next).length === 0) return next;
-    const content = shuffled(contentAdditions(next), rng);
+    if (collectUnutilizedWildcardIssues(filled).length === 0) return filled;
+    const content: ClassBuild[] = shuffled(contentAdditions(filled), rng);
     if (content.length === 0) return null;
-    next = content[0]!;
+    filled = content[0]!;
   }
-  return collectUnutilizedWildcardIssues(next).length === 0 ? next : null;
+  return collectUnutilizedWildcardIssues(filled).length === 0 ? filled : null;
 }
 
 /** Empty 1-point slots fillable without adding another wildcard. */
