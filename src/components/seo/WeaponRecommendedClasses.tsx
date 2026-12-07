@@ -10,6 +10,7 @@ import { equipmentById } from "@/data/equipment";
 import { wildcardsById } from "@/data/wildcards";
 import { getItemImageSrc } from "@/lib/icons";
 import { countUsedPoints } from "@/lib/pick10";
+import { Pick10SpendLabel } from "@/components/seo/Pick10SpendLabel";
 import type { WildcardId } from "@/types/class";
 
 function chip(
@@ -98,7 +99,10 @@ export function WeaponRecommendedClasses({
               <Link href={entry.builderHref} className="seo-cta">
                 Open in Class Builder
               </Link>
-              <span className="loadout-detail-points">{points} / 10 Pick 10</span>
+              <Pick10SpendLabel
+                points={points}
+                hasPrimary={Boolean(build.primaryWeaponId)}
+              />
               {entry.featuredSlug ? (
                 <Link href={`/loadouts/${entry.featuredSlug}`} className="weapon-class-card-more">
                   View loadout page
