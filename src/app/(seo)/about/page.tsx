@@ -37,6 +37,10 @@ export default function AboutPage() {
             Open the class builder
           </Link>
           {" · "}
+          <Link href="/random-class-generator" style={{ color: "var(--accent)" }}>
+            Random class generator
+          </Link>
+          {" · "}
           <Link href="/guide/pick-10" style={{ color: "var(--accent)" }}>
             Pick 10 guide
           </Link>
