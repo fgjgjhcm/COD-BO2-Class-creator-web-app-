@@ -23,13 +23,31 @@ Players build, save (five local slots), share (`?c=`), and optionally publish Pi
 - Optional Supabase for community. Env **names only**: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (read in `src/lib/supabase/env.ts`). No `.env*` in the repo. Community no-ops when unset.
 - Scripts: `dev`, `build`, `start`, `lint`, `seo:audit`, `seo:audit-urls`, `seo:audit-weapons`, `seo:validate-builds`, `validate:random-class`. No Jest. Typecheck via `next build` (generated `LayoutProps`) or `npx tsc --noEmit` after a build.
 - Read `node_modules/next/dist/docs/` before writing Next code (typed routes, `params: Promise<…>`, `proxy.ts`).
+- Vercel Web Analytics (Hobby / free): `@vercel/analytics`, mounted once from the root App Router layout via `src/components/VercelAnalytics.tsx` (`Analytics` from `@vercel/analytics/next`). URL sanitizer: `src/lib/analytics.ts`. No Speed Insights. No extra paid Vercel products.
+
+## Vercel Web Analytics
+
+Free Web Analytics only. Do not enable Speed Insights, Web Analytics Plus, or other paid add-ons.
+
+**Code:** `VercelAnalytics` in root `src/app/layout.tsx` tracks initial pageviews and App Router client-side navigations. `beforeSend` lives in a client component because a Server Component layout cannot pass a function into `Analytics`.
+
+**URL sanitization** (`src/lib/analytics.ts`) before events leave the browser:
+
+- Drops encoded class configs (`?c=`), community loadout ids (`?community=`), login `next`/`claim`, OAuth/auth (`code`, `state`, `token*`, `error*`), and PII-ish keys (`email`, `username`, `q`, …).
+- Strips URL hashes.
+- Rewrites `/community/user/:name` → `/community/user/[username]`.
+- Leaves public path slugs and harmless flags (`publish`, `remix`, `sort`, `page`).
+
+**CSP / production:** `next.config.ts`, `vercel.json`, and `src/proxy.ts` do not set a Content-Security-Policy. Compatible as-is. Production loads `/_vercel/insights/script.js` (same origin). Dev loads `https://va.vercel-scripts.com/v1/script.debug.js`. If a CSP is added later, allow those script sources and the insights `connect-src` endpoints. No new env vars.
+
+**Dashboard (required for data):** In the Vercel project → **Analytics** → enable **Web Analytics** on the Hobby plan. Deploy this change after enabling (or enable, then redeploy). The package no-ops until Web Analytics is enabled. No dashboard env vars or DSN.
 
 ## Layout (source of truth)
 
 ```
 src/app/page.tsx                 Homepage (leave targeting)
 src/app/builder/page.tsx         Interactive Create-a-Class
-src/app/layout.tsx               Root metadata, fonts, loading/sound/EE
+src/app/layout.tsx               Root metadata, fonts, loading/sound/EE, Vercel Analytics
 src/app/(seo)/                   SeoShell: loadouts, weapons, perks, …
 src/app/sitemap.ts / robots.ts
 src/components/ClassBuilder*.tsx Builder UI
