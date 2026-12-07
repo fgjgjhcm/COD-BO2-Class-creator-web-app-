@@ -4,7 +4,10 @@
  */
 import { decodeBuild, encodeBuild, SHARE_PARAM } from "../src/lib/share";
 import { countUsedPoints, createEmptyBuild, sanitizeBuild } from "../src/lib/pick10";
-import { collectLegalIssues } from "../src/lib/classLegality";
+import {
+  collectLegalIssues,
+  collectUnutilizedWildcardIssues,
+} from "../src/lib/classLegality";
 import {
   PRIMARY_GENERATOR_CATEGORIES,
   SECONDARY_GENERATOR_CATEGORIES,
@@ -142,6 +145,95 @@ expectIllegal(
   }),
 );
 
+function expectUnutilized(label: string, build: ClassBuild) {
+  const unused = collectUnutilizedWildcardIssues(build);
+  if (unused.length === 0) {
+    console.error(`FAIL expected unutilized wildcard (${label})`, JSON.stringify(build));
+    process.exit(1);
+  }
+}
+
+expectUnutilized(
+  "gunfighter with two attachments",
+  fixture({
+    primaryWeaponId: "mtar",
+    primaryAttachmentIds: ["grip", "fast_mag", null],
+    wildcardIds: ["primary_gunfighter", null, null, null],
+  }),
+);
+expectUnutilized(
+  "secondary gunfighter with one attachment",
+  fixture({
+    primaryWeaponId: "mtar",
+    secondaryWeaponId: "five_seven",
+    secondaryAttachmentIds: ["laser", null],
+    wildcardIds: ["secondary_gunfighter", null, null, null],
+  }),
+);
+expectUnutilized(
+  "overkill with a pistol",
+  fixture({
+    primaryWeaponId: "mtar",
+    secondaryWeaponId: "five_seven",
+    wildcardIds: ["overkill", null, null, null],
+  }),
+);
+expectUnutilized(
+  "perk1 greed with one perk",
+  fixture({
+    primaryWeaponId: "mtar",
+    perk1Ids: ["ghost", null],
+    wildcardIds: ["perk1_greed", null, null, null],
+  }),
+);
+expectUnutilized(
+  "danger close with one lethal",
+  fixture({
+    primaryWeaponId: "mtar",
+    lethalIds: ["semtex", null],
+    wildcardIds: ["danger_close", null, null, null],
+  }),
+);
+expectUnutilized(
+  "tactician with one tactical",
+  fixture({
+    primaryWeaponId: "mtar",
+    tacticalIds: ["concussion", null],
+    wildcardIds: ["tactician", null, null, null],
+  }),
+);
+
+function expectUtilized(label: string, build: ClassBuild) {
+  const unused = collectUnutilizedWildcardIssues(build);
+  if (unused.length > 0) {
+    console.error(`FAIL expected utilized wildcards (${label}):`, unused);
+    process.exit(1);
+  }
+}
+
+expectUtilized(
+  "gunfighter with three attachments",
+  fixture({
+    primaryWeaponId: "mtar",
+    primaryAttachmentIds: ["grip", "fast_mag", "stock"],
+    wildcardIds: ["primary_gunfighter", null, null, null],
+  }),
+);
+expectUtilized(
+  "overkill with a second primary",
+  fixture({
+    primaryWeaponId: "mtar",
+    secondaryWeaponId: "an_94",
+    wildcardIds: ["overkill", null, null, null],
+  }),
+);
+expectUtilized(
+  "no wildcards",
+  fixture({
+    primaryWeaponId: "mtar",
+  }),
+);
+
 const optionsList = combos();
 const perCombo = Math.ceil(SAMPLE_COUNT / optionsList.length);
 let generated = 0;
@@ -188,6 +280,11 @@ for (const options of optionsList) {
     const hrefIssue = builderRoundtrip(build);
     if (hrefIssue) {
       console.error(`FAIL builder roundtrip ${key} #${i}: ${hrefIssue}`);
+      process.exit(1);
+    }
+    const unused = collectUnutilizedWildcardIssues(build);
+    if (unused.length) {
+      console.error(`FAIL unused wildcard ${key} #${i}:`, unused, JSON.stringify(build));
       process.exit(1);
     }
     const points = countUsedPoints(build);

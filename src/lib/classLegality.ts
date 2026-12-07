@@ -276,6 +276,55 @@ export function isLegalBuild(build: ClassBuild): boolean {
   return collectLegalIssues(build).length === 0;
 }
 
+function filledCount(ids: (string | null)[], limit: number): number {
+  return filled(ids, limit).length;
+}
+
+/**
+ * Independent of the generator: a wildcard is utilized only when the extra
+ * slot it unlocks is actually filled. Legal Pick 10 classes may still waste
+ * a wildcard; generated classes must not.
+ */
+export function collectUnutilizedWildcardIssues(build: ClassBuild): string[] {
+  const issues: string[] = [];
+  const wc = new Set(filled(build.wildcardIds, build.wildcardIds.length));
+
+  if (wc.has("primary_gunfighter") && filledCount(build.primaryAttachmentIds, 3) < 3) {
+    issues.push("primary_gunfighter is not filling a third primary attachment");
+  }
+  if (
+    wc.has("secondary_gunfighter") &&
+    filledCount(build.secondaryAttachmentIds, 2) < 2
+  ) {
+    issues.push("secondary_gunfighter is not filling a second secondary attachment");
+  }
+  if (wc.has("overkill")) {
+    const secondary = build.secondaryWeaponId
+      ? weaponsById[build.secondaryWeaponId]
+      : undefined;
+    if (!secondary?.isPrimary) {
+      issues.push("overkill is not placing a primary in the secondary slot");
+    }
+  }
+  if (wc.has("perk1_greed") && filledCount(build.perk1Ids, 2) < 2) {
+    issues.push("perk1_greed is not filling a second Perk 1");
+  }
+  if (wc.has("perk2_greed") && filledCount(build.perk2Ids, 2) < 2) {
+    issues.push("perk2_greed is not filling a second Perk 2");
+  }
+  if (wc.has("perk3_greed") && filledCount(build.perk3Ids, 2) < 2) {
+    issues.push("perk3_greed is not filling a second Perk 3");
+  }
+  if (wc.has("danger_close") && filledCount(build.lethalIds, 2) < 2) {
+    issues.push("danger_close is not filling a second lethal");
+  }
+  if (wc.has("tactician") && filledCount(build.tacticalIds, 2) < 2) {
+    issues.push("tactician is not filling a second tactical");
+  }
+
+  return issues;
+}
+
 export function filledIds(ids: (string | null)[]): string[] {
   return ids.filter((id): id is string => Boolean(id));
 }

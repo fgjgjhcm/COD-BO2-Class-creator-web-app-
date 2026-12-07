@@ -9,7 +9,10 @@ import {
   weaponSupportsAttachments,
 } from "@/data/weapons";
 import { wildcards } from "@/data/wildcards";
-import { collectLegalIssues } from "@/lib/classLegality";
+import {
+  collectLegalIssues,
+  collectUnutilizedWildcardIssues,
+} from "@/lib/classLegality";
 import {
   countUsedPoints,
   createEmptyBuild,
@@ -117,6 +120,9 @@ function secondaryPool(
   let pool = options.secondaryOnly
     ? getSecondaryWeapons(false)
     : getSecondaryWeapons(overkill);
+  if (overkill) {
+    pool = pool.filter((weapon) => weapon.isPrimary);
+  }
   if (excludeId) {
     pool = pool.filter((weapon) => weapon.id !== excludeId);
   }
@@ -237,16 +243,90 @@ function contentAdditions(build: ClassBuild): ClassBuild[] {
   ];
 }
 
-function wildcardAdditions(
+function applyUtilizedWildcard(
+  build: ClassBuild,
+  id: WildcardId,
+  options: RandomClassOptions,
+  rng: () => number,
+): ClassBuild | null {
+  let next = addWildcard(build, id);
+  if (!next) return null;
+
+  if (id === "overkill") {
+    const current = next.secondaryWeaponId
+      ? weaponsById[next.secondaryWeaponId]
+      : undefined;
+    if (!current?.isPrimary) {
+      if (current) return null;
+      const pool = secondaryPool(options, true, next.primaryWeaponId).filter(
+        (weapon) => weapon.isPrimary,
+      );
+      const weapon = pick(pool, rng);
+      if (!weapon) return null;
+      const committed = tryCommit(next, {
+        ...next,
+        secondaryWeaponId: weapon.id,
+        secondaryAttachmentIds: [null, null],
+      });
+      if (!committed) return null;
+      next = committed;
+    }
+  }
+
+  for (let step = 0; step < 6; step++) {
+    if (collectUnutilizedWildcardIssues(next).length === 0) return next;
+    const content = shuffled(contentAdditions(next), rng);
+    if (content.length === 0) return null;
+    next = content[0]!;
+  }
+  return collectUnutilizedWildcardIssues(next).length === 0 ? next : null;
+}
+
+/** Empty 1-point slots fillable without adding another wildcard. */
+function emptyFillableSlotCount(build: ClassBuild): number {
+  const limits = getSlotLimits(build);
+  let n = 0;
+  const countEmpty = (ids: (string | null)[], limit: number) => {
+    for (let i = 0; i < limit; i++) {
+      if (!ids[i]) n += 1;
+    }
+  };
+  if (build.primaryWeaponId) {
+    const weapon = weaponsById[build.primaryWeaponId];
+    if (weapon && weaponSupportsAttachments(weapon)) {
+      countEmpty(build.primaryAttachmentIds, limits.primaryAttachments);
+    }
+  }
+  if (build.secondaryWeaponId) {
+    const weapon = weaponsById[build.secondaryWeaponId];
+    if (weapon && weaponSupportsAttachments(weapon)) {
+      countEmpty(build.secondaryAttachmentIds, limits.secondaryAttachments);
+    }
+  }
+  countEmpty(build.perk1Ids, limits.perk1);
+  countEmpty(build.perk2Ids, limits.perk2);
+  countEmpty(build.perk3Ids, limits.perk3);
+  countEmpty(build.lethalIds, limits.lethals);
+  countEmpty(build.tacticalIds, limits.tacticals);
+  return n;
+}
+
+function tryUtilizedWildcard(
   build: ClassBuild,
   options: RandomClassOptions,
-): ClassBuild[] {
-  const out: ClassBuild[] = [];
-  for (const id of allowedWildcards(options)) {
-    const next = addWildcard(build, id);
-    if (next) out.push(next);
+  rng: () => number,
+): ClassBuild | null {
+  const remaining = PICK_10_MAX - countUsedPoints(build);
+  if (remaining < 2) return null;
+  const ids = shuffled(allowedWildcards(options), rng);
+  for (const id of ids) {
+    const utilized = applyUtilizedWildcard(build, id, options, rng);
+    if (!utilized) continue;
+    if (countUsedPoints(utilized) > PICK_10_MAX) continue;
+    if (collectUnutilizedWildcardIssues(utilized).length > 0) continue;
+    return utilized;
   }
-  return out;
+  return null;
 }
 
 function nextFill(
@@ -256,17 +336,17 @@ function nextFill(
   fillAllTen: boolean,
 ): ClassBuild | null {
   if (countUsedPoints(build) >= PICK_10_MAX) return null;
-  const content = shuffled(contentAdditions(build), rng);
-  if (content.length > 0) return content[0]!;
-
   const remaining = PICK_10_MAX - countUsedPoints(build);
-  const wild = shuffled(wildcardAdditions(build, options), rng);
-  if (wild.length === 0) return null;
+  const content = shuffled(contentAdditions(build), rng);
+  const slots = emptyFillableSlotCount(build);
 
-  const unlocking = wild.filter((candidate) => contentAdditions(candidate).length > 0);
-  if (remaining >= 2 && unlocking.length > 0) return unlocking[0]!;
-  if (fillAllTen) return wild[0]!;
-  return null;
+  // Exact 10/10 can require taking a utilized wildcard before content is
+  // exhausted; otherwise leftover 1-point slots leave an unusable remainder.
+  if (fillAllTen && remaining > slots) {
+    return tryUtilizedWildcard(build, options, rng);
+  }
+  if (content.length > 0) return content[0]!;
+  return tryUtilizedWildcard(build, options, rng);
 }
 
 function placeWeapons(
@@ -275,6 +355,10 @@ function placeWeapons(
   rng: () => number,
 ): ClassBuild {
   let next = build;
+  if (!options.secondaryOnly && rng() < 0.22) {
+    const withOverkill = addWildcard(next, "overkill");
+    if (withOverkill) next = withOverkill;
+  }
   if (!options.secondaryOnly) {
     const primary = pick(primaryPool(options), rng);
     if (primary) {
@@ -351,7 +435,7 @@ export function generateRandomClass(
     category: options.category ?? null,
   };
 
-  for (let attempt = 0; attempt < 80; attempt++) {
+  for (let attempt = 0; attempt < 250; attempt++) {
     let build = createEmptyBuild("Random Class");
     build = placeWeapons(build, resolved, rng);
 
@@ -377,6 +461,7 @@ export function generateRandomClass(
     build = clone(build);
     if (collectLegalIssues(build).length > 0) continue;
     if (matchesOptions(build, resolved).length > 0) continue;
+    if (collectUnutilizedWildcardIssues(build).length > 0) continue;
     return build;
   }
 
