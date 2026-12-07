@@ -87,6 +87,8 @@ export default function HomeMarketingPage() {
               <Link href="/loadouts/capture-the-flag">Capture the Flag</Link>
               {" · "}
               <Link href="/loadouts/best-classes">Best classes</Link>
+              {" · "}
+              <Link href="/random-class-generator">Random class generator</Link>
             </p>
           </div>
         </section>

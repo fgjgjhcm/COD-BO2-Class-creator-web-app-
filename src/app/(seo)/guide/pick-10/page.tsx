@@ -4,12 +4,12 @@ import { SeoBreadcrumbs } from "@/components/seo/SeoBreadcrumbs";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "BO2 Pick 10 System Explained + Interactive Class Builder" },
+  title: { absolute: "How BO2 Pick 10 Works – Point Costs, Wildcards & Examples" },
   description:
-    "How Black Ops 2 Pick 10 works: point costs for weapons, attachments, perks, equipment, and wildcards, plus example classes and a free interactive Create-a-Class builder.",
+    "How Black Ops 2 Pick 10 works: every weapon, attachment, perk, lethal, tactical, and wildcard costs one point from a shared pool of ten. Examples and a free class builder.",
   alternates: { canonical: "/guide/pick-10" },
   openGraph: {
-    title: "BO2 Pick 10 System Explained + Interactive Class Builder",
+    title: "How BO2 Pick 10 Works – Point Costs, Wildcards & Examples",
     description:
       "Learn Black Ops II Pick 10 Create-a-Class, then build and share a loadout in the free class builder.",
     url: `${SITE_URL}/guide/pick-10`,
@@ -101,8 +101,59 @@ export default function Pick10GuidePage() {
         Use the{" "}
         <Link href="/builder">Create-a-Class builder</Link> to allocate all 10
         points, save loadouts locally, and share a class URL. Or start from a{" "}
-        <Link href="/loadouts">featured BO2 loadout</Link> and remix it.
+        <Link href="/loadouts">featured BO2 loadout</Link>
+        {" · "}
+        <Link href="/loadouts/best-classes">best classes</Link>
+        .
       </p>
+
+      <h2 className="seo-section-title">FAQ</h2>
+      <dl className="seo-faq">
+        <div className="seo-faq-item">
+          <dt>Does every item cost a point in BO2 Pick 10?</dt>
+          <dd>
+            Yes. Primary, secondary, each attachment, each perk, lethal,
+            tactical, and each wildcard spend from the same ten-point pool.
+            Wildcards also unlock extra slots — they do not make those extras
+            free.
+          </dd>
+        </div>
+        <div className="seo-faq-item">
+          <dt>Can I leave points unspent?</dt>
+          <dd>
+            In-game you can, but you are giving up an attachment, perk, or
+            piece of equipment. This site treats a finished class as a full
+            ten-point spend unless you are testing a wildcard.
+          </dd>
+        </div>
+      </dl>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: [
+              {
+                "@type": "Question",
+                name: "Does every item cost a point in BO2 Pick 10?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Yes. Primary, secondary, each attachment, each perk, lethal, tactical, and each wildcard spend from the same ten-point pool.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Can I leave points unspent?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "In-game you can, but you are giving up an attachment, perk, or piece of equipment. A finished class on this site is usually a full ten-point spend.",
+                },
+              },
+            ],
+          }),
+        }}
+      />
     </article>
   );
 }

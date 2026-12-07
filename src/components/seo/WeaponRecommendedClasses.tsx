@@ -1,14 +1,20 @@
 import Link from "next/link";
-import type { WeaponRecommendedClass } from "@/lib/seo/weaponBuilds";
+import {
+  VARIANT_LABELS,
+  type WeaponRecommendedClass,
+} from "@/lib/seo/weaponBuilds";
 import { weaponsById } from "@/data/weapons";
 import { attachmentsById } from "@/data/attachments";
 import { perksById } from "@/data/perks";
 import { equipmentById } from "@/data/equipment";
+import { wildcardsById } from "@/data/wildcards";
 import { getItemImageSrc } from "@/lib/icons";
+import { countUsedPoints } from "@/lib/pick10";
+import type { WildcardId } from "@/types/class";
 
 function chip(
   id: string | null | undefined,
-  kind: "weapons" | "attachments" | "perks" | "equipment",
+  kind: "weapons" | "attachments" | "perks" | "equipment" | "wildcards",
 ) {
   if (!id) return null;
   const item =
@@ -18,7 +24,9 @@ function chip(
         ? attachmentsById[id]
         : kind === "perks"
           ? perksById[id]
-          : equipmentById[id];
+          : kind === "equipment"
+            ? equipmentById[id]
+            : wildcardsById[id as WildcardId];
   if (!item) return null;
   const href =
     kind === "weapons"
@@ -27,7 +35,9 @@ function chip(
         ? `/attachments/${id}`
         : kind === "perks"
           ? `/perks/${id}`
-          : undefined;
+          : kind === "equipment"
+            ? `/equipment/${id}`
+            : `/wildcards/${id}`;
   const body = (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -35,17 +45,10 @@ function chip(
       <span>{item.name}</span>
     </>
   );
-  if (href) {
-    return (
-      <Link key={`${kind}-${id}`} href={href} className="weapon-class-chip">
-        {body}
-      </Link>
-    );
-  }
   return (
-    <span key={`${kind}-${id}`} className="weapon-class-chip weapon-class-chip--static">
+    <Link key={`${kind}-${id}`} href={href} className="weapon-class-chip">
       {body}
-    </span>
+    </Link>
   );
 }
 
@@ -60,6 +63,7 @@ export function WeaponRecommendedClasses({
     <ul className="weapon-class-list">
       {classes.map((entry) => {
         const { build } = entry;
+        const points = countUsedPoints(build);
         return (
           <li key={entry.id} className="weapon-class-card">
             <div className="weapon-class-card-head">
@@ -72,7 +76,9 @@ export function WeaponRecommendedClasses({
                   Featured
                 </Link>
               ) : (
-                <span className="weapon-class-card-tag">{entry.variant}</span>
+                <span className="weapon-class-card-tag">
+                  {VARIANT_LABELS[entry.variant]}
+                </span>
               )}
             </div>
             <p className="weapon-class-card-blurb">{entry.blurb}</p>
@@ -86,11 +92,13 @@ export function WeaponRecommendedClasses({
               {build.perk3Ids.map((id) => chip(id, "perks"))}
               {build.lethalIds.map((id) => chip(id, "equipment"))}
               {build.tacticalIds.map((id) => chip(id, "equipment"))}
+              {build.wildcardIds.map((id) => chip(id, "wildcards"))}
             </div>
             <div className="weapon-class-card-actions">
               <Link href={entry.builderHref} className="seo-cta">
                 Open in Class Builder
               </Link>
+              <span className="loadout-detail-points">{points} / 10 Pick 10</span>
               {entry.featuredSlug ? (
                 <Link href={`/loadouts/${entry.featuredSlug}`} className="weapon-class-card-more">
                   View loadout page

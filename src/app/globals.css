@@ -4087,3 +4087,138 @@ html.afterlife-active .teddy-float {
     min-height: 2.25rem;
   }
 }
+
+.random-class-tool {
+  margin: 1.25rem 0 2rem;
+  padding: 1rem 0 0.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.random-class-fieldset {
+  border: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+  min-width: 0;
+}
+
+.random-class-legend {
+  margin: 0 0 0.55rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(212, 175, 55, 0.9);
+}
+
+.random-class-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.random-class-chip,
+.random-class-toggle {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e6e6e6;
+  cursor: pointer;
+  text-align: left;
+}
+
+.random-class-chip {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.random-class-chip.is-active,
+.random-class-toggle.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(255, 122, 0, 0.12);
+}
+
+.random-class-toggles {
+  display: grid;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.random-class-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-height: 3.25rem;
+  padding: 0.7rem 0.9rem;
+}
+
+.random-class-toggle-label {
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.random-class-toggle-hint {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: rgba(190, 190, 190, 0.85);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.random-class-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  padding: 0.45rem 0 0.55rem;
+  background: #0a0a0a;
+}
+
+.random-class-roll {
+  min-height: 3rem;
+  width: 100%;
+  justify-content: center;
+  font-size: 0.92rem;
+}
+
+.random-class-share {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.random-class-share .seo-cta {
+  min-height: 2.75rem;
+}
+
+.random-class-community,
+.random-class-share-status {
+  margin: 0;
+  color: rgba(190, 190, 190, 0.88);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.random-class-share-status {
+  color: var(--accent);
+}
+
+@media (min-width: 640px) {
+  .random-class-roll {
+    width: auto;
+    min-width: 16rem;
+  }
+
+  .random-class-toggles {
+    grid-template-columns: 1fr 1fr;
+  }
+}

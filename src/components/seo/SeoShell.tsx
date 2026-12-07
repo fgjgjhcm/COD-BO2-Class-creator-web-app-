@@ -92,6 +92,8 @@ export function SeoShell({
           {" · "}
           <Link href="/builder">Class builder</Link>
           {" · "}
+          <Link href="/random-class-generator">Random class generator</Link>
+          {" · "}
           <Link href="/community">Community</Link>
           {" · "}
           <Link href="/emblem-editor">Emblem editor</Link>

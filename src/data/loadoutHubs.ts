@@ -26,9 +26,9 @@ export const LOADOUT_HUBS: LoadoutHubDef[] = [
   {
     slug: "best-classes",
     h1: "Best BO2 Classes",
-    seoTitle: "Best BO2 Classes – Black Ops 2 Pick 10 Loadouts",
+    seoTitle: "Best BO2 Classes – AN-94, MSMC & Type 25 Pick 10 Loadouts",
     seoDescription:
-      "Strong starting Black Ops 2 classes for pubs, objective modes, and Search & Destroy. Open each Pick 10 loadout in the class builder.",
+      "Starting Black Ops 2 classes for pubs, Search & Destroy, and objectives. AN-94, MSMC, Type 25, and MP7 Pick 10 templates — open any class in the builder.",
     intro:
       "These are flexible Black Ops 2 starting classes — not a ranked meta list with invented win rates. Use them as Pick 10 templates, then tweak attachments and perks for your map and lobby.",
     intentNote:
@@ -104,6 +104,7 @@ export const LOADOUT_HUBS: LoadoutHubDef[] = [
     ],
     relatedLinks: [
       { href: "/builder", label: "Class builder" },
+      { href: "/random-class-generator", label: "Random class generator" },
       { href: "/guide/pick-10", label: "Pick 10 guide" },
       { href: "/weapons", label: "Weapons" },
       { href: "/perks", label: "Perks" },
@@ -117,6 +118,10 @@ export const LOADOUT_HUBS: LoadoutHubDef[] = [
       {
         q: "Should I copy YouTube meta classes exactly?",
         a: "Use them as a baseline. BO2 Pick 10 lets you drop a lethal or attachment to fund Ghost, Flak, or Dead Silence when the mode demands it.",
+      },
+      {
+        q: "Can I open these classes in a builder?",
+        a: "Yes. Each recommended class has Open in Class Builder, which loads the Pick 10 spend with a shareable ?c= link so you can remix attachments and perks.",
       },
     ],
   },
@@ -198,6 +203,7 @@ export const LOADOUT_HUBS: LoadoutHubDef[] = [
       { href: "/weapons/type_25", label: "Type 25" },
       { href: "/perks/toughness", label: "Toughness" },
       { href: "/builder", label: "Class builder" },
+      { href: "/random-class-generator", label: "Random class generator" },
     ],
     faq: [
       {
@@ -271,6 +277,7 @@ export const LOADOUT_HUBS: LoadoutHubDef[] = [
       { href: "/attachments/ballistics_cpu", label: "Ballistics CPU" },
       { href: "/loadouts/quickscopers-alibi", label: "Quickscope featured class" },
       { href: "/builder", label: "Class builder" },
+      { href: "/random-class-generator", label: "Random class generator" },
     ],
     faq: [
       {
@@ -344,6 +351,7 @@ export const LOADOUT_HUBS: LoadoutHubDef[] = [
       { href: "/perks/dexterity", label: "Dexterity" },
       { href: "/loadouts/lobby-lease", label: "Lobby Lease" },
       { href: "/builder", label: "Class builder" },
+      { href: "/random-class-generator", label: "Random class generator" },
     ],
     faq: [
       {
@@ -420,6 +428,7 @@ export const LOADOUT_HUBS: LoadoutHubDef[] = [
       { href: "/loadouts/silent-treatment", label: "Silent Treatment" },
       { href: "/loadouts/search-and-destroy", label: "Search & Destroy classes" },
       { href: "/builder", label: "Class builder" },
+      { href: "/random-class-generator", label: "Random class generator" },
     ],
     faq: [
       {

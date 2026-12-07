@@ -132,6 +132,9 @@ for (const loadout of FEATURED_LOADOUTS) {
   if (!urls.has(expected)) note("error", `sitemap missing loadout ${loadout.slug}`);
 }
 if (!urls.has(`${CANONICAL}/builder`)) note("error", "sitemap missing /builder");
+if (!urls.has(`${CANONICAL}/random-class-generator`)) {
+  note("error", "sitemap missing /random-class-generator");
+}
 
 // —— 5. Weapon audit (existing) ——
 try {

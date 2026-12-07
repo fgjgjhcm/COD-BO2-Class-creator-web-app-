@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Saira_Condensed, Saira_Extra_Condensed } from "next/font/google";
+import { ChristmasOverlay } from "@/components/ChristmasOverlay";
 import { LoadingProvider } from "@/components/LoadingScreen";
 import { UiSoundProvider } from "@/components/UiSoundProvider";
 import { AfterlifeProvider } from "@/components/easter-eggs/AfterlifeProvider";
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <LoadingProvider>
           <UiSoundProvider>
             <AfterlifeProvider>
+              <ChristmasOverlay />
               <div className="app-shell">{children}</div>
               <TeddyBearLink />
             </AfterlifeProvider>

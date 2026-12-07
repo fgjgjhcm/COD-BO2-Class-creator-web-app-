@@ -31,7 +31,7 @@ export interface WeaponRecommendedClass {
   featuredSlug?: string;
 }
 
-const VARIANT_LABELS: Record<WeaponClassVariant, string> = {
+export const VARIANT_LABELS: Record<WeaponClassVariant, string> = {
   rush: "Aggressive / rush",
   balanced: "Balanced",
   stealth: "Stealth",

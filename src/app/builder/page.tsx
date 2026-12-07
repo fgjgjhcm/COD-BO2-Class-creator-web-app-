@@ -84,8 +84,30 @@ export default function BuilderPage() {
           <Link href="/equipment">equipment</Link>, or game-mode loadouts like{" "}
           <Link href="/loadouts/search-and-destroy">Search &amp; Destroy</Link>,{" "}
           <Link href="/loadouts/team-deathmatch">Team Deathmatch</Link>, and{" "}
-          <Link href="/loadouts/hardpoint">Headquarters</Link>.
+          <Link href="/loadouts/hardpoint">Headquarters</Link>. Want a surprise
+          legal class instead of a blank board? Use the{" "}
+          <Link href="/random-class-generator">BO2 random class generator</Link>
+          — it spends Pick 10 for you, then this builder lets you edit the roll.
         </p>
+        <h2 className="builder-seo-h2">FAQ</h2>
+        <dl className="seo-faq">
+          <div className="seo-faq-item">
+            <dt>Is this a BO2 Create-a-Class simulator?</dt>
+            <dd>
+              Yes. This page is the interactive Pick 10 class builder / class
+              maker. Choose every slot yourself, save five local classes, and
+              share a <code className="builder-seo-code">?c=</code> link.
+            </dd>
+          </div>
+          <div className="seo-faq-item">
+            <dt>How do I load a recommended class?</dt>
+            <dd>
+              Featured and hub loadouts include Open in Class Builder. That
+              link uses the same share encoding as Share Class, so the board
+              opens with that Pick 10 spend already applied.
+            </dd>
+          </div>
+        </dl>
       </section>
     </div>
   );
