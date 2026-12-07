@@ -87,7 +87,7 @@ export default async function PerkDetailPage({ params }: Props) {
         <SeoSection title={`Featured classes with ${perk.name}`}>
           <p className="seo-lead">
             Each card shows the Pick 10 total (including wildcard costs) and
-            opens the same class in the builder via <code>?c=</code>.
+            opens the same class in the builder.
           </p>
           <div className="class-build-card-list">
             {featured.map((loadout) => (

@@ -176,8 +176,7 @@ export default async function WeaponDetailPage({ params }: Props) {
         <SeoSection title={`Best ${weapon.name} class setups`}>
           <p className="seo-lead">
             Pick 10 starting points for the {weapon.name} in Black Ops 2. Each
-            card opens in the class builder with the loadout preloaded via{" "}
-            <code>?c=</code>.
+            card opens in the class builder with the loadout already applied.
           </p>
           <WeaponRecommendedClasses classes={recommended} />
         </SeoSection>
