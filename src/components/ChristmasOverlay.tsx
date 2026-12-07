@@ -12,9 +12,11 @@ import {
   readChristmasPreference,
   writeChristmasPreference,
 } from "@/lib/christmas";
+import { SITE_ICON } from "@/lib/site";
 import "@/app/christmas.css";
 
 const PREFERENCE_EVENT = "bo2-christmas-overlay";
+const CHRISTMAS_EMBLEM_SRC = "/images/christmas/emblem.webp";
 
 /** Soft incandescent glows aligned to the preserved lights.webp bulbs. */
 const BULBS = [
@@ -63,8 +65,6 @@ const FLAKES = [
   { x: "88%", size: 13, dur: 14, delay: -17, drift: -9, opacity: 0.6, blur: 0 },
 ] as const;
 
-type HatBox = { left: number; top: number; width: number };
-
 function subscribePreference(onStoreChange: () => void) {
   window.addEventListener(PREFERENCE_EVENT, onStoreChange);
   window.addEventListener("storage", onStoreChange);
@@ -88,20 +88,14 @@ function measureNavBottom(): number | null {
   return Math.round(header.getBoundingClientRect().bottom);
 }
 
-function measureHat(): HatBox | null {
-  const icon = document.querySelector(".seo-brand-icon");
-  if (!(icon instanceof HTMLElement)) return null;
-  const box = icon.getBoundingClientRect();
-  if (box.width < 8 || box.bottom < 4 || box.top > window.innerHeight) {
-    return null;
-  }
-  const width = box.width * 1.22;
-  const height = width * (281 / 400);
-  return {
-    left: Math.round(box.left + box.width * 0.5 - width * 0.48),
-    top: Math.max(0, Math.round(box.top - height * 0.5)),
-    width: Math.round(width),
-  };
+function applyHolidayEmblem(enabled: boolean) {
+  const next = enabled ? CHRISTMAS_EMBLEM_SRC : SITE_ICON;
+  document.querySelectorAll("img.seo-brand-icon").forEach((node) => {
+    if (!(node instanceof HTMLImageElement)) return;
+    if (node.getAttribute("src") !== next) {
+      node.src = next;
+    }
+  });
 }
 
 export function ChristmasOverlay() {
@@ -117,20 +111,33 @@ export function ChristmasOverlay() {
     () => false,
   );
   const [navBottom, setNavBottom] = useState<number | null>(null);
-  const [hat, setHat] = useState<HatBox | null>(null);
 
   useLayoutEffect(() => {
     if (!isClient) return;
     document.documentElement.dataset.christmasOverlay = enabled ? "on" : "off";
-    return () => {
-      delete document.documentElement.dataset.christmasOverlay;
+    applyHolidayEmblem(enabled);
+
+    let attempts = 0;
+    let retryTimer = 0;
+    const retry = () => {
+      applyHolidayEmblem(enabled);
+      attempts += 1;
+      if (attempts < 16) {
+        retryTimer = window.setTimeout(retry, 50);
+      }
     };
-  }, [enabled, isClient]);
+    retry();
+
+    return () => {
+      window.clearTimeout(retryTimer);
+      delete document.documentElement.dataset.christmasOverlay;
+      applyHolidayEmblem(false);
+    };
+  }, [enabled, isClient, pathname]);
 
   useLayoutEffect(() => {
     if (!isClient || !enabled) {
       setNavBottom(null);
-      setHat(null);
       return;
     }
 
@@ -140,7 +147,6 @@ export function ChristmasOverlay() {
 
     const apply = () => {
       setNavBottom(measureNavBottom());
-      setHat(measureHat());
     };
 
     const onScrollOrResize = () => {
@@ -221,22 +227,6 @@ export function ChristmasOverlay() {
                   />
                 ))}
               </div>
-            ) : null}
-            {hat ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                className="xmas-hat"
-                src="/images/christmas/hat.webp"
-                width={400}
-                height={281}
-                alt=""
-                draggable={false}
-                style={{
-                  left: hat.left,
-                  top: hat.top,
-                  width: hat.width,
-                }}
-              />
             ) : null}
             <div className="xmas-flakes">
               {FLAKES.map((flake, index) => (
