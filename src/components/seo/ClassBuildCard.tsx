@@ -8,6 +8,7 @@ import { wildcardsById } from "@/data/wildcards";
 import { getItemImageSrc } from "@/lib/icons";
 import { countUsedPoints } from "@/lib/pick10";
 import { getBuilderHrefForBuild } from "@/lib/seo/builderHref";
+import { Pick10SpendLabel } from "@/components/seo/Pick10SpendLabel";
 import type { GameItem } from "@/types/class";
 import type { ItemImageFolder } from "@/lib/icons";
 
@@ -108,7 +109,7 @@ export function ClassBuildCard({
             <Link href={builderHref} className="seo-cta">
               Open in Class Builder
             </Link>
-            <span className="loadout-detail-points">{points} / 10 Pick 10</span>
+            <Pick10SpendLabel points={points} hasPrimary={Boolean(primary)} />
             {moreHref ? (
               <Link href={moreHref} className="weapon-class-card-more">
                 {moreLabel}

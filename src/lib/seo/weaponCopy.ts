@@ -31,7 +31,7 @@ const WEAPON_BLURBS: Record<string, string> = {
   chicom_cqb:
     "The Chicom CQB is a burst SMG with a distinct cadence — a close-range option when you want burst control instead of full auto.",
   skorpion_evo:
-    "The Skorpion EVO is a blistering close-range BO2 SMG that shines in tight map geometry and aggressive slides.",
+    "The Skorpion EVO is a blistering close-range BO2 SMG that shines in tight map geometry and aggressive peeks.",
   peacekeeper:
     "The Peacekeeper is a DLC SMG with AR-like reach for its class — a hybrid feel for players who want SMG mobility with longer engagements.",
   dsr_50:

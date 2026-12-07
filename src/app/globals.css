@@ -1811,6 +1811,11 @@ a.weapon-class-card-tag:hover {
   line-height: 1.4;
 }
 
+.zombies-status--live {
+  border-color: rgba(255, 122, 0, 0.35);
+  color: rgba(220, 220, 220, 0.88);
+}
+
 .zombies-map-grid {
   list-style: none;
   margin: 1.5rem 0 0;
@@ -2872,6 +2877,12 @@ html.afterlife-active .teddy-float {
   text-transform: uppercase;
 }
 
+.loadout-detail-remaining {
+  letter-spacing: 0.08em;
+  text-transform: none;
+  color: #6e6e6e;
+}
+
 .loadout-detail-goals {
   margin: 0.9rem 0 0;
   color: #7a7a7a;
@@ -3882,6 +3893,34 @@ html.afterlife-active .teddy-float {
 .builder-seo-code {
   font-size: 0.85em;
   color: var(--accent);
+}
+
+.builder-shareable-link {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.85em;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.builder-shareable-link:hover,
+.builder-shareable-link:focus-visible {
+  color: var(--accent-hot);
+}
+
+.builder-shareable-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.builder-shareable-link:disabled {
+  cursor: default;
 }
 
 .builder-seo-below {

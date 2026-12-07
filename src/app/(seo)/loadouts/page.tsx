@@ -28,6 +28,7 @@ const HUB_LINKS = [
   { href: "/loadouts/sniper", label: "Sniper" },
   { href: "/loadouts/rushing", label: "Rushing" },
   { href: "/loadouts/stealth", label: "Stealth" },
+  { href: "/random-class-generator", label: "Random generator" },
 ] as const;
 
 export default function LoadoutsIndexPage() {

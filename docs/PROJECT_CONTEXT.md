@@ -174,7 +174,19 @@ Local commits only (no push/merge/deploy). `stash@{0}` untouched. See `docs/RELE
 2. **Perk Open in Class Builder + weapon wildcard costs** — perk featured/`?c=` seed; weapon cards show wildcard chips and Pick 10 totals that match imports.
 3. **Christmas overlay only** — CSS/SVG, pointer-inert, reduced-motion, Dec 1–Jan 2 local default, persisted toggle. No underlying layout/content/asset restyle.
 
-**Holiday overlay paths:** `src/lib/christmas.ts`, `src/components/ChristmasOverlay.tsx`, `src/app/christmas.css`, mounted from `src/app/layout.tsx`. Comparison stills: `/cursor/stores/bc-306abf6b-caae-4815-94e1-d8707fe1fbe7/media/christmas/`.
+**Holiday overlay paths:** `src/lib/christmas.ts`, `src/components/ChristmasOverlay.tsx`, `src/app/christmas.css`, mounted from `src/app/layout.tsx`. Comparison stills: `/cursor/stores/bc-306abf6b-caae-4815-94e1-d8707fe1fbe7/media/christmas/`. Photographic rework lives on `cursor/christmas-decor-rework-5a66` / PR #2 (`bf952a9`) — not production until approved.
+
+## Phase 2.1 (site-wide polish, this checkout)
+
+Local commits on `cursor/phase-2-1-polish-5a66` (branched from the Christmas photographic overlay so décor is preserved). **No push/merge/deploy** until review. `stash@{0}` untouched. No auth/Supabase/schema/user-data changes.
+
+- Public copy: visible `?c=` / “deep link” / search-intent notes removed from rendered UX. Encoder and Open in Class Builder hrefs still use `?c=`.
+- Builder intro: first sentence kept; “shareable link” is an inline orange control that copies `buildShareUrl` for the live class (`src/components/BuilderExperience.tsx` + `copyTextToClipboard` in `src/lib/share.ts`).
+- Gameplay: Skorpion / rush “sliding” language removed. Ballista Slide **name** kept.
+- Recommended classes: under-spent hub/mode/featured/templates filled only where the extra point matched the identity; leftover 9/10 called out on the card. Community loadouts not edited.
+- Zombies: live vs cached + last-checked timestamp (`src/components/seo/ZombiesFreshness.tsx`).
+- Discoverability: Random class CTA on `/`, About, loadouts hub row. Homepage H1/targeting unchanged.
+- Report: `docs/PHASE_2_1_QA_REPORT.md`. Stills: `/cursor/stores/bc-306abf6b-caae-4815-94e1-d8707fe1fbe7/media/phase-2-1-qa/`.
 
 ## Roadmap (audit only — do not implement from this list)
 

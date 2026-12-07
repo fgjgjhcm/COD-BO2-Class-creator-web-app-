@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useClassBuild } from "@/hooks/useClassBuild";
+import type { ClassBuildController } from "@/hooks/useClassBuild";
 import { Pick10Counter } from "@/components/Pick10Counter";
 import { ItemSelector } from "@/components/ItemSelector";
 import { ClassBuilderBoard } from "@/components/ClassBuilderBoard";
@@ -10,8 +10,11 @@ import { LoadingScreen } from "@/components/LoadingScreen";
 import { PublishLoadoutModal } from "@/components/community/PublishLoadoutModal";
 import { AuthButton } from "@/components/community/AuthButton";
 
-export function ClassBuilder() {
-  const controller = useClassBuild();
+export function ClassBuilder({
+  controller,
+}: {
+  controller: ClassBuildController;
+}) {
   const {
     build,
     hydrated,

@@ -53,6 +53,9 @@ export default function HomeMarketingPage() {
               <Link href="/guide/pick-10" className="home-cta-ghost">
                 How Pick 10 works
               </Link>
+              <Link href="/random-class-generator" className="home-cta-ghost">
+                Random class
+              </Link>
             </div>
           </div>
         </section>

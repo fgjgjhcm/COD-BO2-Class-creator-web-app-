@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ZombiesBoardTabs } from "@/components/seo/ZombiesBoardTabs";
+import { ZombiesFreshness } from "@/components/seo/ZombiesFreshness";
 import {
   getZwrMap,
   getZwrMapBoard,
@@ -69,11 +70,7 @@ export default async function ZombiesMapPage({
         .
       </p>
 
-      {!board.live ? (
-        <p className="zombies-status" role="status">
-          Showing cached snapshot — live fetch from zwr.gg was unavailable.
-        </p>
-      ) : null}
+      <ZombiesFreshness live={board.live} fetchedAt={board.fetchedAt} />
 
       <ZombiesBoardTabs boards={board.boards} />
 

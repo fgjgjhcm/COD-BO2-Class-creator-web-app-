@@ -9,3 +9,4 @@ export {
 } from "./maps";
 export { getZwrMapBoard, getAllZwrMapBoards } from "./fetchBoard";
 export { parseZwrMapHtml } from "./parse";
+export { formatZwrFetchedAt } from "./format";

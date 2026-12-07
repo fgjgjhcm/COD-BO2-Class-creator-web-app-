@@ -151,7 +151,6 @@ function HubPage({ hub }: { hub: LoadoutHubDef }) {
       <p className="seo-eyebrow">Loadout hub</p>
       <h1 className="seo-title">{hub.h1}</h1>
       <p className="seo-lead">{hub.intro}</p>
-      <p className="seo-lead">{hub.intentNote}</p>
 
       <SeoSection title="Recommended classes">
         <div className="class-build-card-list">

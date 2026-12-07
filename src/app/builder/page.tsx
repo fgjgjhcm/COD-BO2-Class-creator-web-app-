@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ClassBuilder } from "@/components/ClassBuilder";
+import { BuilderExperience } from "@/components/BuilderExperience";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -9,14 +9,14 @@ export const metadata: Metadata = {
       "BO2 Create-a-Class Simulator – Interactive Pick 10 Class Builder Tool",
   },
   description:
-    "Open the interactive BO2 Create-a-Class tool. Spend Pick 10 points on weapons, attachments, perks, equipment, and wildcards, then share a ?c= loadout link.",
+    "Open the interactive BO2 Create-a-Class tool. Spend Pick 10 points on weapons, attachments, perks, equipment, and wildcards, then share a loadout link.",
   alternates: {
     canonical: "/builder",
   },
   openGraph: {
     title: "BO2 Create-a-Class Simulator – Interactive Pick 10 Tool",
     description:
-      "Live Black Ops II Pick 10 Create-a-Class tool with shareable class deep links.",
+      "Live Black Ops II Pick 10 Create-a-Class tool with shareable class links.",
     url: `${SITE_URL}/builder`,
   },
 };
@@ -51,18 +51,7 @@ export default function BuilderPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }}
       />
 
-      <header className="builder-seo-intro">
-        <p className="builder-seo-eyebrow">Create-a-Class · Pick 10</p>
-        <h1 className="builder-seo-h1">Black Ops 2 Class Builder</h1>
-        <p className="builder-seo-lead">
-          Recreate BO2 Pick 10 classes in a live Create-a-Class simulator —
-          weapons, attachments, perks, equipment, and wildcards with a real
-          ten-point budget. Share any setup with a{" "}
-          <code className="builder-seo-code">?c=</code> deep link.
-        </p>
-      </header>
-
-      <ClassBuilder />
+      <BuilderExperience />
 
       <section className="builder-seo-below" aria-labelledby="builder-pick10-title">
         <h2 id="builder-pick10-title" className="builder-seo-h2">
@@ -96,14 +85,14 @@ export default function BuilderPage() {
             <dd>
               Yes. This page is the interactive Pick 10 class builder / class
               maker. Choose every slot yourself, save five local classes, and
-              share a <code className="builder-seo-code">?c=</code> link.
+              share a link to the current class.
             </dd>
           </div>
           <div className="seo-faq-item">
             <dt>How do I load a recommended class?</dt>
             <dd>
               Featured and hub loadouts include Open in Class Builder. That
-              link uses the same share encoding as Share Class, so the board
+              link loads the same class Share Class would send, so the board
               opens with that Pick 10 spend already applied.
             </dd>
           </div>

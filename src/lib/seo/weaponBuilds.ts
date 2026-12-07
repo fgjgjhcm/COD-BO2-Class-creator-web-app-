@@ -118,17 +118,20 @@ function buildVariant(weapon: Weapon, variant: WeaponClassVariant): ClassBuild |
         primaryWeaponId: weapon.id,
         primaryAttachmentIds: atts,
         perk1Ids: ["lightweight"],
-        perk2Ids: ["toughness"],
+        perk2Ids: ["toughness", "scavenger"],
         perk3Ids: ["dexterity"],
         lethalIds: ["semtex"],
         tacticalIds: ["concussion"],
+        wildcardIds: ["perk2_greed"],
       });
     }
     case "balanced": {
       const atts = pickAttachments(
         weapon,
-        ["grip", "stock", "fast_mag", "long_barrel", "quickdraw"],
-        2,
+        weapon.category === "sniper"
+          ? ["ballistics_cpu", "fast_mag", "variable_zoom", "suppressor"]
+          : ["grip", "stock", "fast_mag", "long_barrel", "quickdraw"],
+        3,
       );
       return defineBuild({
         name: `${weapon.name} Balanced`,
@@ -139,6 +142,7 @@ function buildVariant(weapon: Weapon, variant: WeaponClassVariant): ClassBuild |
         perk2Ids: ["toughness"],
         perk3Ids: ["dexterity"],
         lethalIds: ["semtex"],
+        wildcardIds: atts.length >= 3 ? ["primary_gunfighter"] : [],
       });
     }
     case "stealth": {
@@ -151,11 +155,12 @@ function buildVariant(weapon: Weapon, variant: WeaponClassVariant): ClassBuild |
         name: `${weapon.name} Stealth`,
         primaryWeaponId: weapon.id,
         primaryAttachmentIds: atts,
-        perk1Ids: ["ghost"],
+        perk1Ids: ["ghost", "lightweight"],
         perk2Ids: ["toughness"],
         perk3Ids: ["dead_silence"],
         lethalIds: ["semtex"],
         tacticalIds: ["smoke_grenade"],
+        wildcardIds: ["perk1_greed"],
       });
     }
     case "objective": {
@@ -169,10 +174,11 @@ function buildVariant(weapon: Weapon, variant: WeaponClassVariant): ClassBuild |
         primaryWeaponId: weapon.id,
         primaryAttachmentIds: atts,
         perk1Ids: ["flak_jacket"],
-        perk2Ids: ["toughness"],
+        perk2Ids: ["toughness", "scavenger"],
         perk3Ids: ["tactical_mask"],
         lethalIds: ["claymore"],
         tacticalIds: ["trophy_system"],
+        wildcardIds: ["perk2_greed"],
       });
     }
     case "long_range": {
@@ -181,16 +187,18 @@ function buildVariant(weapon: Weapon, variant: WeaponClassVariant): ClassBuild |
         weapon.category === "sniper"
           ? ["variable_zoom", "ballistics_cpu", "suppressor", "stock"]
           : ["stock", "grip", "target_finder", "fast_mag"],
-        2,
+        3,
       );
       return defineBuild({
         name: `${weapon.name} Long Range`,
         primaryWeaponId: weapon.id,
         primaryAttachmentIds: atts,
+        secondaryWeaponId: "five_seven",
         perk1Ids: weapon.category === "sniper" ? ["ghost"] : ["lightweight"],
         perk2Ids: ["toughness"],
         perk3Ids: weapon.category === "sniper" ? ["dead_silence"] : ["dexterity"],
         lethalIds: ["semtex"],
+        wildcardIds: atts.length >= 3 ? ["primary_gunfighter"] : [],
       });
     }
     default:
@@ -199,7 +207,7 @@ function buildVariant(weapon: Weapon, variant: WeaponClassVariant): ClassBuild |
 }
 
 const VARIANT_BLURBS: Record<WeaponClassVariant, string> = {
-  rush: "Close-range pressure with mobility perks — slide, challenge, reset.",
+  rush: "Close-range pressure with Lightweight and Dexterity — challenge, reset, repeat.",
   balanced: "A flexible Pick 10 spend for general multiplayer lobbies.",
   stealth: "Off the radar and quieter footsteps for flanks and SnD-style rounds.",
   objective: "Survive explosives and hold space on flags, hills, and bombsites.",

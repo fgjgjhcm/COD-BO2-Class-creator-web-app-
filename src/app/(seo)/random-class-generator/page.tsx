@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/site";
 
 const title = "BO2 Random Class Generator – Black Ops 2 Pick 10 Loadouts";
 const description =
-  "Free BO2 random class generator. Roll a legal Black Ops 2 Pick 10 loadout — weapons, attachments, perks, equipment, and wildcards — then open it in the class builder with a ?c= link.";
+  "Free BO2 random class generator. Roll a legal Black Ops 2 Pick 10 loadout — weapons, attachments, perks, equipment, and wildcards — then open it in the class builder.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -32,7 +32,7 @@ const FAQ = [
   },
   {
     q: "Can I edit or share a random class?",
-    a: "Open in Class Builder loads the roll with the existing ?c= share encoding. Copy that link to share. To publish, open the builder and use Post to Community — this generator does not publish for you.",
+    a: "Open in Class Builder loads the roll so you can edit it. Copy builder share link copies a URL for that class. To publish, open the builder and use Post to Community — this generator does not publish for you.",
   },
 ] as const;
 

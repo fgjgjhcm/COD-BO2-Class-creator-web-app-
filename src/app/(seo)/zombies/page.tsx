@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ZombiesHubStatus } from "@/components/seo/ZombiesFreshness";
 import {
   getAllZwrMapBoards,
   ZWR_MAPS,
@@ -27,7 +28,6 @@ export const revalidate = 3600;
 export default async function ZombiesIndexPage() {
   const boards = await getAllZwrMapBoards();
   const byId = Object.fromEntries(boards.map((b) => [b.mapId, b]));
-  const anyLive = boards.some((b) => b.live);
 
   return (
     <>
@@ -48,11 +48,7 @@ export default async function ZombiesIndexPage() {
         .
       </p>
 
-      {!anyLive ? (
-        <p className="zombies-status" role="status">
-          Showing cached snapshot — live fetch from zwr.gg was unavailable.
-        </p>
-      ) : null}
+      <ZombiesHubStatus boards={boards} />
 
       <ul className="zombies-map-grid">
         {ZWR_MAPS.map((map) => {
@@ -72,9 +68,14 @@ export default async function ZombiesIndexPage() {
                     <span className="zombies-map-meta">
                       Solo #{top.rank}: round {top.round}
                       {top.players[0] ? ` · ${top.players[0].name}` : ""}
+                      {board && !board.live ? " · cached" : ""}
                     </span>
                   ) : (
-                    <span className="zombies-map-meta">View leaderboard</span>
+                    <span className="zombies-map-meta">
+                      {board && !board.live
+                        ? "Cached snapshot"
+                        : "View leaderboard"}
+                    </span>
                   )}
                 </span>
               </Link>

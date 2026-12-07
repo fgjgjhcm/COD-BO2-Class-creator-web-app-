@@ -110,4 +110,32 @@ export function readBuildFromSearchParams(
   return decodeBuild(encoded);
 }
 
+/** Clipboard helper for share URLs. Prefer the Clipboard API, then a hidden textarea. */
+export async function copyTextToClipboard(text: string): Promise<boolean> {
+  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall through to the execCommand path (older Safari, denied permission).
+    }
+  }
+  if (typeof document === "undefined") return false;
+  try {
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.top = "0";
+    field.style.left = "-9999px";
+    document.body.appendChild(field);
+    field.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(field);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 export { SHARE_PARAM, createEmptyBuild };

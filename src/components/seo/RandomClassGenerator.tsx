@@ -13,7 +13,7 @@ import {
   type RandomClassOptions,
 } from "@/lib/randomClass";
 import { getBuilderHrefForBuild } from "@/lib/seo/builderHref";
-import { buildShareUrl } from "@/lib/share";
+import { buildShareUrl, copyTextToClipboard } from "@/lib/share";
 
 function categoryList(secondaryOnly: boolean): WeaponCategory[] {
   return secondaryOnly
@@ -64,12 +64,10 @@ export function RandomClassGenerator({
       typeof window !== "undefined"
         ? buildShareUrl(build, `${window.location.origin}/builder`)
         : builderHref;
-    try {
-      await navigator.clipboard.writeText(url);
-      setShareMessage("Builder ?c= link copied");
-    } catch {
-      setShareMessage("Copy the Open in Class Builder URL to share");
-    }
+    const ok = await copyTextToClipboard(url);
+    setShareMessage(
+      ok ? "Link copied!" : "Copy failed — use Open in Class Builder instead",
+    );
   }
 
   return (
@@ -139,7 +137,7 @@ export function RandomClassGenerator({
         <ClassBuildCard
           title={build.name}
           role={secondaryOnly ? "Random secondary class" : "Random Pick 10"}
-          why="Legal Create-a-Class spend from the same BO2 catalogs and Pick 10 rules as the builder. Open it with the existing ?c= share link, then post to Community from the builder if you want it public."
+          why="Legal Create-a-Class spend from the same BO2 catalogs and Pick 10 rules as the builder. Open it in the class builder, then post to Community from there if you want it public."
           build={build}
           headingLevel={2}
         />
