@@ -104,6 +104,7 @@ export const LOADOUT_HUBS: LoadoutHubDef[] = [
     ],
     relatedLinks: [
       { href: "/builder", label: "Class builder" },
+      { href: "/random-class-generator", label: "Random class generator" },
       { href: "/guide/pick-10", label: "Pick 10 guide" },
       { href: "/weapons", label: "Weapons" },
       { href: "/perks", label: "Perks" },
@@ -202,6 +203,7 @@ export const LOADOUT_HUBS: LoadoutHubDef[] = [
       { href: "/weapons/type_25", label: "Type 25" },
       { href: "/perks/toughness", label: "Toughness" },
       { href: "/builder", label: "Class builder" },
+      { href: "/random-class-generator", label: "Random class generator" },
     ],
     faq: [
       {
@@ -275,6 +277,7 @@ export const LOADOUT_HUBS: LoadoutHubDef[] = [
       { href: "/attachments/ballistics_cpu", label: "Ballistics CPU" },
       { href: "/loadouts/quickscopers-alibi", label: "Quickscope featured class" },
       { href: "/builder", label: "Class builder" },
+      { href: "/random-class-generator", label: "Random class generator" },
     ],
     faq: [
       {
@@ -348,6 +351,7 @@ export const LOADOUT_HUBS: LoadoutHubDef[] = [
       { href: "/perks/dexterity", label: "Dexterity" },
       { href: "/loadouts/lobby-lease", label: "Lobby Lease" },
       { href: "/builder", label: "Class builder" },
+      { href: "/random-class-generator", label: "Random class generator" },
     ],
     faq: [
       {
@@ -424,6 +428,7 @@ export const LOADOUT_HUBS: LoadoutHubDef[] = [
       { href: "/loadouts/silent-treatment", label: "Silent Treatment" },
       { href: "/loadouts/search-and-destroy", label: "Search & Destroy classes" },
       { href: "/builder", label: "Class builder" },
+      { href: "/random-class-generator", label: "Random class generator" },
     ],
     faq: [
       {

@@ -105,8 +105,12 @@ export default function LoadoutsIndexPage() {
         Prefer to cook from scratch?{" "}
         <Link href="/builder" style={{ color: "var(--accent)" }}>
           Open the class builder
-        </Link>{" "}
-        or browse{" "}
+        </Link>
+        , roll a{" "}
+        <Link href="/random-class-generator" style={{ color: "var(--accent)" }}>
+          random class
+        </Link>
+        , or browse{" "}
         <Link href="/weapons" style={{ color: "var(--accent)" }}>
           weapons
         </Link>

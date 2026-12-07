@@ -11,7 +11,8 @@
     "seo:audit": "npx --yes tsx --tsconfig tsconfig.json scripts/seo-audit.ts",
     "seo:audit-urls": "npx --yes tsx --tsconfig tsconfig.json scripts/seo-audit-urls.ts",
     "seo:audit-weapons": "npx --yes tsx --tsconfig tsconfig.json scripts/seo-audit-weapons.ts",
-    "seo:validate-builds": "npx --yes tsx --tsconfig tsconfig.json scripts/validate-seo-builds.ts"
+    "seo:validate-builds": "npx --yes tsx --tsconfig tsconfig.json scripts/validate-seo-builds.ts",
+    "validate:random-class": "npx --yes tsx --tsconfig tsconfig.json scripts/validate-random-class.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.4",

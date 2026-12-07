@@ -13,7 +13,7 @@ Players build, save (five local slots), share (`?c=`), and optionally publish Pi
 
 - `/` is the marketing hub targeting **Black Ops 2 class builder**. Do not rewrite its title or primary targeting.
 - `/builder` is the interactive Create-a-Class simulator.
-- There is **no** dedicated random-class-generator route or generation library on main.
+- `/random-class-generator` rolls a legal Pick 10 class (this checkout, Milestone B). H1/schema stay “random class generator”, not “class builder”.
 
 ## Stack
 
@@ -21,7 +21,7 @@ Players build, save (five local slots), share (`?c=`), and optionally publish Pi
 - `src/proxy.ts` (not `middleware.ts`) for host canonicalization + optional Supabase session
 - Vercel (`vercel.json` apex → www)
 - Optional Supabase for community. Env **names only**: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (read in `src/lib/supabase/env.ts`). No `.env*` in the repo. Community no-ops when unset.
-- Scripts: `dev`, `build`, `start`, `lint`, `seo:audit`, `seo:audit-urls`, `seo:audit-weapons`, `seo:validate-builds`. No Jest. Typecheck via `next build` (generated `LayoutProps`) or `npx tsc --noEmit` after a build.
+- Scripts: `dev`, `build`, `start`, `lint`, `seo:audit`, `seo:audit-urls`, `seo:audit-weapons`, `seo:validate-builds`, `validate:random-class`. No Jest. Typecheck via `next build` (generated `LayoutProps`) or `npx tsc --noEmit` after a build.
 - Read `node_modules/next/dist/docs/` before writing Next code (typed routes, `params: Promise<…>`, `proxy.ts`).
 
 ## Layout (source of truth)
@@ -37,6 +37,8 @@ src/components/seo/              SeoShell, ClassBuildCard, WeaponRecommendedClas
 src/data/                        weapons, attachments, perks, equipment, wildcards,
                                  featuredLoadouts, loadoutHubs, modePageContent
 src/lib/pick10.ts                Point budget, wildcards, sanitizeBuild
+src/lib/randomClass.ts           Legal random generator (category / secondary-only / full-10)
+src/lib/classLegality.ts         Independent Pick 10 legality checks
 src/lib/share.ts                 encodeBuild / decodeBuild (`?c=`)
 src/lib/seo/builderHref.ts       getBuilderHrefForBuild
 src/hooks/useClassBuild.ts       Client state, localStorage, URL import
@@ -56,6 +58,7 @@ Path alias: `@/*` → `src/*`.
 | `/weapons`, `/weapons/[id]` | Arsenal + recommended classes |
 | `/attachments`, `/perks`, `/equipment`, `/wildcards` + `[id]` | Reference |
 | `/guide/pick-10` | Pick 10 explainer |
+| `/random-class-generator` | Random legal Pick 10 class; `?c=` into `/builder` |
 | `/community` (+ loadout/emblem/user) | Optional Supabase social |
 | `/emblem-editor` | Static HTML under `public/emblem-editor` (no Next page) |
 | `/zombies`, `/zombies/[map]` | High-round records, `revalidate = 3600` |
@@ -97,10 +100,15 @@ Redirects (`next.config.ts`): `/home` → `/`; `/?c=` → `/builder`; `/editor` 
 - Import consumer: `src/hooks/useClassBuild.ts` (`readBuildFromSearchParams`)
 - Gaps on main: perk featured lists link to loadout pages only (hero CTA is empty `/builder`); weapon cards omit wildcard chips and print raw variant enums (`long_range`)
 
-**Randomization (milestone B — missing on main):**
+**Randomization (milestone B — this checkout):**
 
-- No `src/lib/randomClass.ts`, no `/random-class-generator`, no Random control in `src/components/ClassBuilder.tsx`
-- Reuse target if added later: `src/lib/pick10.ts` + `src/data/weapons.ts` (`getPrimaryWeapons` / `getSecondaryWeapons`) + `src/data/attachments.ts` (`getAttachmentsForWeaponSlot`) + `encodeBuild`
+- Library: `src/lib/randomClass.ts` (`generateRandomClass`) + `src/lib/classLegality.ts`
+- Landing: `src/app/(seo)/random-class-generator/page.tsx` + `src/components/seo/RandomClassGenerator.tsx`
+- Options: weapon category, secondary-only, exact 10/10
+- Share: existing `encodeBuild` / `/builder?c=`
+- Community: manual only (open builder, then Post to Community)
+- Harness: `npm run validate:random-class` (≥10k mixed samples)
+- Builder chrome has a **link** to the generator, not a Random Class board button
 
 ## Visual identity
 
@@ -140,7 +148,7 @@ Queries with no dedicated landing: **random class generator bo2**, bo2 class gen
 ## Baseline checks (this checkout)
 
 - `npm run seo:validate-builds` — OK (hub + mode extra classes ≤ 10/10). Does **not** roundtrip `encodeBuild`, featured loadouts, or weapon templates.
-- `next build` — succeeds on `e2ef75d` (157 app routes). `/random-class-generator` is absent.
+- `next build` — succeeds (158 app routes after Milestone B, including `/random-class-generator`).
 - `npm run lint` — fails on preexisting `public/emblem-editor/js/*` and several App Router hook/`<a>` rules; not a clean gate.
 - `npx tsc --noEmit` — needs `.next` types (`LayoutProps`); passes after `next build`.
 - No automated browser suite.
@@ -149,10 +157,14 @@ Queries with no dedicated landing: **random class generator bo2**, bo2 class gen
 
 Unique titles/descriptions/H1/OG on `/loadouts/best-classes`, `/zombies`, `/guide/pick-10`, `/weapons/scar_h`, `/weapons/an_94`, `/perks`. Homepage targeting unchanged. `/builder` title/canonical retained; FAQ copy only. Emblem editor `<head>` improved; URL unchanged. See `docs/MILESTONE_A_REPORT.md`.
 
+## Milestone B (random class generator, this checkout)
+
+Dedicated `/random-class-generator` with unique metadata, www canonical, sitemap entry, and crawlable explanations. Shared legal generator uses `src/data/*` + `src/lib/pick10.ts`. Homepage/builder targeting unchanged; links added. See `docs/MILESTONE_B_REPORT.md`.
+
 ## Roadmap (audit only — do not implement from this list)
 
 - Re-check CTR after any title work on best-classes, zombies, pick-10, SCAR-H, AN-94, perks, builder, emblem editor.
-- Dedicated `/random-class-generator` for generator queries; reuse Pick 10 logic; keep `/` and `/builder` targeting.
+- Dedicated `/random-class-generator` shipped in this checkout; keep `/` and `/builder` targeting if the landing is iterated.
 - Close builder-import gaps (perk featured classes, weapon wildcard chips) without changing share encoding.
 - `/zombies` intent mismatch vs “bo2 zombies” — a Zombies loadout/EE guide would be a **new** URL, not a retitle of the leaderboard.
 - Unique titles only for weapons with real GSC volume; no invented damage charts.

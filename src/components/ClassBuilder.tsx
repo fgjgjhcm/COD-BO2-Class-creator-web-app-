@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useClassBuild } from "@/hooks/useClassBuild";
 import { Pick10Counter } from "@/components/Pick10Counter";
@@ -139,6 +140,7 @@ export function ClassBuilder() {
           <a href="/perks">Perks</a>
           <a href="/attachments">Attachments</a>
           <a href="/guide/pick-10">Guide</a>
+          <Link href="/random-class-generator">Random</Link>
           <a href="/about">About</a>
         </nav>
         <span className="hidden w-full text-[10px] tracking-[0.14em] text-zinc-600 sm:inline sm:w-auto">
