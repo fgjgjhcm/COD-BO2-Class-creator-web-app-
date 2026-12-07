@@ -3,6 +3,7 @@ import { Saira_Condensed, Saira_Extra_Condensed } from "next/font/google";
 import { ChristmasOverlay } from "@/components/ChristmasOverlay";
 import { LoadingProvider } from "@/components/LoadingScreen";
 import { UiSoundProvider } from "@/components/UiSoundProvider";
+import { VercelAnalytics } from "@/components/VercelAnalytics";
 import { AfterlifeProvider } from "@/components/easter-eggs/AfterlifeProvider";
 import { TeddyBearLink } from "@/components/easter-eggs/TeddyBearLink";
 import { SITE_URL } from "@/lib/site";
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <ChristmasOverlay />
               <div className="app-shell">{children}</div>
               <TeddyBearLink />
+              <VercelAnalytics />
             </AfterlifeProvider>
           </UiSoundProvider>
         </LoadingProvider>
