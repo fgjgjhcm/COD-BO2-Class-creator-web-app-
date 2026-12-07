@@ -15,13 +15,22 @@
   pointer-events: none;
 }
 
-.xmas-lights {
+.xmas-lights-row {
   position: absolute;
-  top: -2px;
   left: 0;
   width: 100%;
-  height: 40px;
+  /* Tall enough to show the hanging C6 bulbs from lights.webp (12.8:1). */
+  height: clamp(52px, calc(100vw * 100 / 2560), 72px);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.xmas-lights {
+  position: relative;
   display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: top center;
   pointer-events: none;
@@ -29,23 +38,42 @@
   filter: saturate(0.88) brightness(0.92);
 }
 
+.xmas-bulb-glow {
+  position: absolute;
+  top: 46%;
+  left: var(--xmas-bx, 50%);
+  width: 16px;
+  height: 18px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(var(--xmas-glow, 255, 180, 80), 0.45) 0%,
+    rgba(var(--xmas-glow, 255, 180, 80), 0.14) 40%,
+    transparent 72%
+  );
+  opacity: 0.28;
+  animation: xmas-twinkle var(--xmas-tw, 4s) ease-in-out var(--xmas-td, 0s)
+    infinite;
+  pointer-events: none;
+}
+
 .xmas-hat {
   position: absolute;
-  top: -1px;
-  /* Brim sits on the 28px skull in the centered 72rem header. */
-  left: max(0.35rem, calc((100vw - min(72rem, 100vw)) / 2 + 0.95rem));
   width: 34px;
   height: auto;
   display: block;
-  transform: rotate(-18deg);
-  transform-origin: 32% 86%;
+  transform: rotate(-16deg);
+  transform-origin: 38% 84%;
   filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.8));
   pointer-events: none;
+  z-index: 2;
 }
 
 .xmas-flakes {
   position: absolute;
   inset: 0;
+  z-index: 0;
 }
 
 .xmas-flake {
@@ -54,11 +82,21 @@
   width: var(--xmas-size, 4px);
   height: var(--xmas-size, 4px);
   margin-left: var(--xmas-x, 0);
-  background: url("/images/christmas/flake.webp") center / contain no-repeat;
-  opacity: var(--xmas-opacity, 0.22);
+  border-radius: 50%;
+  /* Grain texture plus a soft body so specks read on the dark ops-room bg. */
+  background:
+    url("/images/christmas/flake.webp") center / contain no-repeat,
+    radial-gradient(
+      circle at 42% 38%,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(226, 236, 248, 0.28) 42%,
+      transparent 70%
+    );
+  opacity: var(--xmas-opacity, 0.55);
   filter: blur(var(--xmas-blur, 0px));
   animation: xmas-fall var(--xmas-dur, 22s) linear infinite;
   animation-delay: var(--xmas-delay, 0s);
+  will-change: transform;
 }
 
 .xmas-toggle {
@@ -93,30 +131,56 @@
 
 @keyframes xmas-fall {
   0% {
-    transform: translate3d(0, -12px, 0);
+    transform: translate3d(0, -8vh, 0);
+  }
+  22% {
+    transform: translate3d(calc(var(--xmas-drift, 8px) * 0.4), 18vh, 0);
+  }
+  48% {
+    transform: translate3d(calc(var(--xmas-drift, 8px) * -0.18), 46vh, 0);
+  }
+  74% {
+    transform: translate3d(calc(var(--xmas-drift, 8px) * 0.78), 76vh, 0);
   }
   100% {
-    transform: translate3d(var(--xmas-drift, 8px), 110vh, 0);
+    transform: translate3d(var(--xmas-drift, 8px), 108vh, 0);
+  }
+}
+
+@keyframes xmas-twinkle {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  38% {
+    opacity: 0.48;
   }
 }
 
 @media (max-width: 640px) {
-  .xmas-hat {
-    width: 28px;
-    left: 0.55rem;
-    top: -1px;
+  .xmas-lights-row {
+    height: 34px;
   }
 
-  .xmas-lights {
-    height: 32px;
+  .xmas-bulb-glow {
+    top: 42%;
+    width: 12px;
+    height: 14px;
+    margin-left: -6px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .xmas-flake {
     animation: none;
+    will-change: auto;
     top: auto;
     bottom: 10px;
+    opacity: 0.22;
+  }
+
+  .xmas-bulb-glow {
+    animation: none;
     opacity: 0.22;
   }
 }
