@@ -17,59 +17,30 @@
 
 .xmas-lights {
   position: absolute;
-  top: 0;
+  top: -2px;
   left: 0;
   width: 100%;
-  height: 42px;
+  height: 40px;
   display: block;
-}
-
-.xmas-light {
-  filter: drop-shadow(0 0 4px currentColor);
-  transform-origin: 50% 0;
-  animation: xmas-glow 2.4s ease-in-out infinite;
-}
-
-.xmas-light:nth-child(3n) {
-  animation-delay: -0.6s;
-}
-
-.xmas-light:nth-child(3n + 1) {
-  animation-delay: -1.2s;
-}
-
-.xmas-light:nth-child(3n + 2) {
-  animation-delay: -1.8s;
-}
-
-.xmas-garland {
-  position: absolute;
-  top: 18px;
-  left: 0;
-  width: 100%;
-  height: 28px;
-  display: block;
-  opacity: 0.92;
-}
-
-.xmas-snow-bank {
-  position: absolute;
-  top: 36px;
-  left: 0;
-  width: 100%;
-  height: 12px;
-  display: block;
-  opacity: 0.5;
+  object-fit: cover;
+  object-position: top center;
+  pointer-events: none;
+  /* Sit in the ops-room grade: slightly muted, no neon. */
+  filter: saturate(0.88) brightness(0.92);
 }
 
 .xmas-hat {
   position: absolute;
-  top: 2px;
-  left: 10px;
-  width: 46px;
-  height: 46px;
-  transform: rotate(-22deg);
-  transform-origin: 50% 80%;
+  top: -1px;
+  /* Brim sits on the 28px skull in the centered 72rem header. */
+  left: max(0.35rem, calc((100vw - min(72rem, 100vw)) / 2 + 0.95rem));
+  width: 34px;
+  height: auto;
+  display: block;
+  transform: rotate(-18deg);
+  transform-origin: 32% 86%;
+  filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.8));
+  pointer-events: none;
 }
 
 .xmas-flakes {
@@ -79,16 +50,15 @@
 
 .xmas-flake {
   position: absolute;
-  top: -8px;
+  top: -10px;
   width: var(--xmas-size, 4px);
   height: var(--xmas-size, 4px);
   margin-left: var(--xmas-x, 0);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow: 0 0 4px rgba(255, 255, 255, 0.35);
-  animation: xmas-fall var(--xmas-dur, 14s) linear infinite;
+  background: url("/images/christmas/flake.webp") center / contain no-repeat;
+  opacity: var(--xmas-opacity, 0.22);
+  filter: blur(var(--xmas-blur, 0px));
+  animation: xmas-fall var(--xmas-dur, 22s) linear infinite;
   animation-delay: var(--xmas-delay, 0s);
-  opacity: 0.55;
 }
 
 .xmas-toggle {
@@ -121,53 +91,32 @@
   border-color: rgba(255, 180, 80, 0.45);
 }
 
-@keyframes xmas-glow {
-  0%,
-  100% {
-    opacity: 0.62;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
 @keyframes xmas-fall {
   0% {
-    transform: translate3d(0, -10px, 0);
+    transform: translate3d(0, -12px, 0);
   }
   100% {
-    transform: translate3d(var(--xmas-drift, 12px), 110vh, 0);
+    transform: translate3d(var(--xmas-drift, 8px), 110vh, 0);
   }
 }
 
 @media (max-width: 640px) {
   .xmas-hat {
-    width: 36px;
-    height: 36px;
-    left: 6px;
-    top: 0;
+    width: 28px;
+    left: 0.55rem;
+    top: -1px;
   }
 
-  .xmas-lights,
-  .xmas-garland {
+  .xmas-lights {
     height: 32px;
-  }
-
-  .xmas-snow-bank {
-    top: 28px;
-    height: 14px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .xmas-light,
   .xmas-flake {
     animation: none;
-  }
-
-  .xmas-flake {
     top: auto;
-    bottom: 8px;
-    opacity: 0.35;
+    bottom: 10px;
+    opacity: 0.22;
   }
 }
