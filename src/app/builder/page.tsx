@@ -86,6 +86,25 @@ export default function BuilderPage() {
           <Link href="/loadouts/team-deathmatch">Team Deathmatch</Link>, and{" "}
           <Link href="/loadouts/hardpoint">Headquarters</Link>.
         </p>
+        <h2 className="builder-seo-h2">FAQ</h2>
+        <dl className="seo-faq">
+          <div className="seo-faq-item">
+            <dt>Is this a BO2 Create-a-Class simulator?</dt>
+            <dd>
+              Yes. This page is the interactive Pick 10 class builder / class
+              maker. Choose every slot yourself, save five local classes, and
+              share a <code className="builder-seo-code">?c=</code> link.
+            </dd>
+          </div>
+          <div className="seo-faq-item">
+            <dt>How do I load a recommended class?</dt>
+            <dd>
+              Featured and hub loadouts include Open in Class Builder. That
+              link uses the same share encoding as Share Class, so the board
+              opens with that Pick 10 spend already applied.
+            </dd>
+          </div>
+        </dl>
       </section>
     </div>
   );

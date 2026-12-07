@@ -117,17 +117,43 @@ export function getWeaponLead(weapon: Weapon): string {
   );
 }
 
+const WEAPON_SEO_OVERRIDES: Record<
+  string,
+  { title: string; h1: string; description: string }
+> = {
+  scar_h: {
+    title: "SCAR-H BO2 Class – Best Attachments & Objective Loadouts",
+    h1: "SCAR-H BO2 – Best Class, Attachments & Perks",
+    description:
+      "SCAR-H class for Black Ops 2: hard-hitting AR attachments, objective perk pairings, and Pick 10 loadouts you can open in the class builder. No invented damage numbers.",
+  },
+  an_94: {
+    title: "AN-94 BO2 Class – Best Attachments, Perks & Tryhard Loadouts",
+    h1: "AN-94 BO2 – Best Class, Attachments & Perks",
+    description:
+      "AN-94 class for Black Ops 2: tryhard AR attachments, perk pairings, and Pick 10 templates you can open in the class builder. Grounded in Create-a-Class options, not fake TTK.",
+  },
+};
+
 export function getWeaponSeoTitle(weapon: Weapon): string {
-  return `Best ${weapon.name} Class BO2 – Attachments & Loadouts`;
+  return (
+    WEAPON_SEO_OVERRIDES[weapon.id]?.title ??
+    `Best ${weapon.name} Class BO2 – Attachments & Loadouts`
+  );
 }
 
 export function getWeaponSeoDescription(weapon: Weapon): string {
+  const override = WEAPON_SEO_OVERRIDES[weapon.id]?.description;
+  if (override) return override;
   const category = getWeaponCategoryLabel(weapon.category);
   return `Best ${weapon.name} class for Black Ops 2: ${category.toLowerCase()} attachments, Pick 10 loadout ideas, perk pairings, and a class builder link with ${weapon.name} ready to equip.`;
 }
 
 export function getWeaponH1(weapon: Weapon): string {
-  return `${weapon.name} BO2 – Best Class & Attachments`;
+  return (
+    WEAPON_SEO_OVERRIDES[weapon.id]?.h1 ??
+    `${weapon.name} BO2 – Best Class & Attachments`
+  );
 }
 
 export function getWeaponPerkIds(weapon: Weapon): string[] {
