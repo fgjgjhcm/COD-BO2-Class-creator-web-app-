@@ -15,24 +15,39 @@
   pointer-events: none;
 }
 
+/* Hang the strand from the header border in the header's own box. */
+header.seo-header:has(.xmas-lights-row) {
+  position: relative;
+  overflow: visible;
+  z-index: 5;
+}
+
 .xmas-lights-row {
   position: absolute;
+  top: calc(100% - 2px);
   left: 0;
   width: 100%;
-  /* Tall enough to show the hanging C6 bulbs from lights.webp (12.8:1). */
-  height: clamp(52px, calc(100vw * 100 / 2560), 72px);
-  overflow: hidden;
+  overflow: visible;
   pointer-events: none;
-  z-index: 1;
+  z-index: 2;
+}
+
+.xmas-lights-scale {
+  position: relative;
+  width: min(100%, 86rem);
+  margin-inline: auto;
+  aspect-ratio: 2560 / 200;
+  overflow: visible;
+  pointer-events: none;
 }
 
 .xmas-lights {
-  position: relative;
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top center;
+  object-fit: fill;
   pointer-events: none;
   /* Sit in the ops-room grade: slightly muted, no neon. */
   filter: saturate(0.88) brightness(0.92);
@@ -40,22 +55,43 @@
 
 .xmas-bulb-glow {
   position: absolute;
-  top: 46%;
   left: var(--xmas-bx, 50%);
-  width: 16px;
-  height: 18px;
-  margin-left: -8px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 50% 42%,
-    rgba(var(--xmas-glow, 255, 180, 80), 0.45) 0%,
-    rgba(var(--xmas-glow, 255, 180, 80), 0.14) 40%,
-    transparent 72%
-  );
-  opacity: 0.28;
+  top: var(--xmas-by, 34%);
+  width: 2.7%;
+  height: 30%;
+  transform: translate(-50%, -42%);
+  pointer-events: none;
+  z-index: 1;
   animation: xmas-twinkle var(--xmas-tw, 4s) ease-in-out var(--xmas-td, 0s)
     infinite;
-  pointer-events: none;
+}
+
+.xmas-bulb-glow::before {
+  content: "";
+  position: absolute;
+  inset: 8% 14% 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 36%,
+    rgba(255, 244, 220, 0.92) 0%,
+    rgba(var(--xmas-glow, 255, 180, 80), 0.62) 40%,
+    rgba(var(--xmas-glow, 255, 180, 80), 0.08) 72%,
+    transparent 82%
+  );
+}
+
+.xmas-bulb-glow::after {
+  content: "";
+  position: absolute;
+  inset: -18% -22% -12%;
+  border-radius: 50%;
+  z-index: -1;
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(var(--xmas-glow, 255, 180, 80), 0.38) 0%,
+    rgba(var(--xmas-glow, 255, 180, 80), 0.1) 52%,
+    transparent 74%
+  );
 }
 
 .xmas-flakes {
@@ -138,23 +174,12 @@
 @keyframes xmas-twinkle {
   0%,
   100% {
-    opacity: 0.12;
+    opacity: 0.32;
+    filter: brightness(0.82);
   }
-  38% {
-    opacity: 0.48;
-  }
-}
-
-@media (max-width: 640px) {
-  .xmas-lights-row {
-    height: 34px;
-  }
-
-  .xmas-bulb-glow {
-    top: 42%;
-    width: 12px;
-    height: 14px;
-    margin-left: -6px;
+  45% {
+    opacity: 0.88;
+    filter: brightness(1.18);
   }
 }
 
@@ -169,6 +194,7 @@
 
   .xmas-bulb-glow {
     animation: none;
-    opacity: 0.22;
+    opacity: 0.55;
+    filter: none;
   }
 }

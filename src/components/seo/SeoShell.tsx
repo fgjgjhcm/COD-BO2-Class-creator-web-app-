@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ChristmasLights } from "@/components/ChristmasLights";
 import { AuthButton } from "@/components/community/AuthButton";
 import { SeoTabs } from "@/components/seo/SeoTabs";
 import { SEO_HUB_NAV, SITE_DOMAIN, SITE_ICON } from "@/lib/site";
@@ -61,6 +62,7 @@ export function SeoShell({
           </div>
         </div>
         {!hideTabs ? <SeoTabs /> : null}
+        <ChristmasLights />
       </header>
 
       <main className={bleed ? "seo-main seo-main--bleed" : "seo-main"}>
