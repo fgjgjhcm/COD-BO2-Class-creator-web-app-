@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ClassBuildCard } from "@/components/seo/ClassBuildCard";
 import { ItemHero } from "@/components/seo/ItemHero";
 import { SeoSection } from "@/components/seo/ItemGrid";
 import { FEATURED_LOADOUTS } from "@/data/featuredLoadouts";
 import { perks, perksById } from "@/data/perks";
+import { getPerkBuilderHref } from "@/lib/seo/builderHref";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -39,6 +41,14 @@ export default async function PerkDetailPage({ params }: Props) {
     return ids.includes(perk.id);
   }).slice(0, 4);
 
+  const greedHref =
+    perk.tier === 1
+      ? "/wildcards/perk1_greed"
+      : perk.tier === 2
+        ? "/wildcards/perk2_greed"
+        : "/wildcards/perk3_greed";
+  const greedLabel = `Perk ${perk.tier} Greed`;
+
   return (
     <>
       <ItemHero
@@ -47,16 +57,25 @@ export default async function PerkDetailPage({ params }: Props) {
         eyebrow={`Perk ${perk.tier}`}
         title={perk.name}
         description={perk.description}
+        ctaHref={getPerkBuilderHref(perk)}
         ctaLabel={`Build with ${perk.name}`}
       />
 
       <SeoSection title="In Pick 10">
         <p className="seo-lead">
-          {perk.name} costs 1 allocation point in Create-a-Class. Read the{" "}
+          {perk.name} costs 1 allocation point in Create-a-Class. Pair it with{" "}
+          <Link href={greedHref} style={{ color: "var(--accent)" }}>
+            {greedLabel}
+          </Link>{" "}
+          to run a second Perk {perk.tier}. Read the{" "}
           <Link href="/guide/pick-10" style={{ color: "var(--accent)" }}>
             Pick 10 guide
-          </Link>{" "}
-          or browse more{" "}
+          </Link>
+          , open the{" "}
+          <Link href="/builder" style={{ color: "var(--accent)" }}>
+            class builder
+          </Link>
+          , or browse more{" "}
           <Link href="/perks" style={{ color: "var(--accent)" }}>
             BO2 perks
           </Link>
@@ -66,13 +85,22 @@ export default async function PerkDetailPage({ params }: Props) {
 
       {featured.length > 0 ? (
         <SeoSection title={`Featured classes with ${perk.name}`}>
-          <ul className="seo-related-list">
+          <p className="seo-lead">
+            Each card shows the Pick 10 total (including wildcard costs) and
+            opens the same class in the builder via <code>?c=</code>.
+          </p>
+          <div className="class-build-card-list">
             {featured.map((loadout) => (
-              <li key={loadout.slug}>
-                <Link href={`/loadouts/${loadout.slug}`}>{loadout.seoTitle}</Link>
-              </li>
+              <ClassBuildCard
+                key={loadout.slug}
+                title={loadout.name}
+                role={loadout.tagline}
+                why={loadout.description}
+                build={loadout.build}
+                moreHref={`/loadouts/${loadout.slug}`}
+              />
             ))}
-          </ul>
+          </div>
         </SeoSection>
       ) : null}
     </>

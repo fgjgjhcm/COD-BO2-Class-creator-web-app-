@@ -68,12 +68,16 @@ export function ClassBuildCard({
   why,
   build,
   headingLevel = 3,
+  moreHref,
+  moreLabel = "View loadout page",
 }: {
   title: string;
   role?: string;
   why?: string;
   build: ClassBuild;
   headingLevel?: 2 | 3;
+  moreHref?: string;
+  moreLabel?: string;
 }) {
   const primary = build.primaryWeaponId
     ? weaponsById[build.primaryWeaponId]
@@ -105,6 +109,11 @@ export function ClassBuildCard({
               Open in Class Builder
             </Link>
             <span className="loadout-detail-points">{points} / 10 Pick 10</span>
+            {moreHref ? (
+              <Link href={moreHref} className="weapon-class-card-more">
+                {moreLabel}
+              </Link>
+            ) : null}
           </div>
         </div>
       </div>
